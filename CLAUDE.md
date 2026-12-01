@@ -28,7 +28,8 @@ Live services:
   There is no `tailwind.config.js` on disk; edit the `tailwind.config` object
   in `index.html` to change theme tokens.
 - **Supabase** (`@supabase/supabase-js`) receives contact + visit form submissions
-- **Google Gemini** (`@google/genai`) powers the RanchAI assistant
+- **Vercel AI Gateway** (`ai` SDK, model `google/gemini-2.5-flash`) powers the
+  Ranger chat assistant from `api/ranch-ai.ts`
 - **Vercel** hosts the site and `api/` serverless functions
 
 ## Commands
@@ -56,7 +57,7 @@ components/landing/          standalone landing pages
 services/geminiService.ts    Ranger chat client (calls api/ranch-ai)
 services/submissionsService.ts  writes form submissions to Supabase
 api/notify-submission.ts     Vercel serverless fn — emails on new submission
-api/ranch-ai.ts              Vercel serverless fn — Ranger chat, holds the Gemini key
+api/ranch-ai.ts              Vercel serverless fn — Ranger chat via AI Gateway
 public/                      static assets
 Images to use/               raw source media (excluded from deploy)
 ```
@@ -78,9 +79,11 @@ The Supabase publishable key is safe in the browser: the anon role has
 These are **server-side only** (Vercel env, never the bundle) and are read by
 the functions in `api/`:
 
-- `GEMINI_API_KEY`: the Ranger chat assistant (`api/ranch-ai.ts`). Until
-  2026-12 this key was inlined into the client bundle; it was moved
-  server-side and the old key must be rotated.
+- None for the Ranger chat assistant: `api/ranch-ai.ts` calls Gemini through
+  **Vercel AI Gateway**, which authenticates with the deployment's OIDC token.
+  Until 2026-12 a `GEMINI_API_KEY` was inlined into the client bundle; that
+  key was public and must be deleted at aistudio.google.com/apikey and from
+  the Vercel env. Locally, use `vercel env pull` or `AI_GATEWAY_API_KEY`.
 - `SUBMISSION_WEBHOOK_SECRET`: shared secret the Supabase webhook presents
 - `RESEND_API_KEY`: Resend transactional email
 - `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM`: alert addresses

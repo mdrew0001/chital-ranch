@@ -1,8 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { GoogleGenAI } from '@google/genai';
+import { generateText } from 'ai';
 
-// Server side of the "Ranger" chat assistant. The Gemini key lives only in
-// Vercel's server environment, so it never reaches a visitor's browser.
+// Server side of the "Ranger" chat assistant. Requests go to Gemini through
+// Vercel AI Gateway, which authenticates with the deployment's own OIDC token.
+// There is no API key to store, rotate or leak. (Locally, set
+// AI_GATEWAY_API_KEY or run `vercel env pull` to get a VERCEL_OIDC_TOKEN.)
+
+const MODEL = 'google/gemini-2.5-flash';
 
 const SYSTEM_INSTRUCTION = `
 You are "Ranger", the AI Ranch Hand for Chital Ranch, located in Floresville, South Texas (Address: 1424 County Rd 329, Floresville, TX 78114, Phone: (210) 275-7107).
@@ -45,12 +49,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    console.error('Ranger is missing GEMINI_API_KEY.');
-    return res.status(500).json({ error: 'Not configured' });
-  }
-
   const forwarded = req.headers['x-forwarded-for'];
   const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded ?? '').split(',')[0].trim() || 'unknown';
   if (isThrottled(ip)) {
@@ -63,19 +61,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: message,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        temperature: 0.7,
-        maxOutputTokens: 400,
-      },
+    const { text } = await generateText({
+      model: MODEL,
+      system: SYSTEM_INSTRUCTION,
+      prompt: message,
+      temperature: 0.7,
+      maxOutputTokens: 400,
     });
-    return res.status(200).json({ text: response.text ?? '' });
+    return res.status(200).json({ text });
   } catch (error) {
-    console.error('Gemini API error:', error);
+    console.error('AI Gateway error:', error);
     return res.status(502).json({ error: 'Assistant unavailable' });
   }
 }

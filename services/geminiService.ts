@@ -1,5 +1,5 @@
-// Client side of the "Ranger" chat assistant. The Gemini call happens in
-// api/ranch-ai.ts so the API key stays on the server.
+// Client side of the "Ranger" chat assistant. The model call happens in
+// api/ranch-ai.ts, on the server.
 
 const FALLBACK =
   "I'm currently having trouble connecting to the ranch headquarters. Please try again later or call us directly at (210) 275-7107.";
