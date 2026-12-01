@@ -123,22 +123,26 @@ const Herd: React.FC = () => {
             <div className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl">
               <div className="h-80 overflow-hidden">
                 <img
-                  src="/images/buck-front.png"
-                  alt="Trophy Buck"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  src="/images/new-buck.jpg"
+                  alt="Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made"
+                  className="w-full h-full object-cover object-[50%_85%] hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="p-8">
                 <div className="flex justify-between items-center mb-4">
-                  <h3 className="text-2xl font-serif font-bold text-ranch-gold">Breeder Buck</h3>
-                  <span className="bg-slate-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">Active Breeder</span>
+                  <div>
+                    <h3 className="text-2xl font-serif font-bold text-ranch-gold">Bomber</h3>
+                    <p className="text-slate-400 text-sm">American Made &times; Midnight</p>
+                  </div>
+                  <span className="bg-slate-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">New Herd Sire</span>
                 </div>
                 <ul className="space-y-2 text-slate-300 mb-6">
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Deep Chocolate</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Exceptional Frame</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> South Texas Hardy</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Heavy Palmation</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Deep Chocolate Color</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Strong Frame</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Young Buck, 3 Years Old</li>
                 </ul>
-                <p className="text-slate-400 italic">Produces offspring with solid frames and dependable chocolate color.</p>
+                <p className="text-slate-400 italic">Sired by American Made, out of a Midnight daughter. Our newest herd sire, and only three years old.</p>
               </div>
             </div>
           </div>
