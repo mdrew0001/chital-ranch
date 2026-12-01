@@ -6,7 +6,7 @@ import { ChatMessage } from '../types';
 const RanchAI: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "Hi, I'm Ranger, the virtual ranch hand for CR Fallow. Ask me anything about our Chocolate Fallow Deer, breeding program, or current availability." }
+    { role: 'model', text: "Welcome to CR Fallow. Ask about our chocolate fallow deer, breeding program, current availability, or visiting the ranch." }
   ]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -56,8 +56,8 @@ const RanchAI: React.FC = () => {
               <Bot className="text-ranch-gold" size={24} />
             </div>
             <div>
-              <h3 className="font-bold text-white">Ranger</h3>
-              <p className="text-xs text-slate-300">Virtual Ranch Hand</p>
+              <h3 className="font-bold text-white">CR Fallow</h3>
+              <p className="text-xs text-slate-300">Questions about our deer</p>
             </div>
           </div>
           <button onClick={() => setIsOpen(false)} className="text-slate-300 hover:text-white">

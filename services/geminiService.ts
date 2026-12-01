@@ -1,4 +1,4 @@
-// Client side of the "Ranger" chat assistant. The model call happens in
+// Client side of the chat assistant. The model call happens in
 // api/ranch-ai.ts, on the server.
 
 const FALLBACK =

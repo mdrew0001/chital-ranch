@@ -37,7 +37,7 @@ Live services:
 - **Vercel Analytics** (`@vercel/analytics`) for visitor stats
 - **Supabase** (`@supabase/supabase-js`) receives contact + visit form submissions
 - **Vercel AI Gateway** (`ai` SDK, model `google/gemini-2.5-flash`) powers the
-  Ranger chat assistant from `api/ranch-ai.ts`
+  chat assistant from `api/ranch-ai.ts`
 - **Vercel** hosts the site and `api/` serverless functions
 
 ## Commands
@@ -66,10 +66,10 @@ components/contactIntent.ts  openContact(): scroll to + pre-fill footer form
 components/                  page + section components (Hero, Herd, ForSale,
                              Contact, Visit, About, RanchAI, Navigation, ...)
 components/landing/          standalone landing pages
-services/geminiService.ts    Ranger chat client (calls api/ranch-ai)
+services/geminiService.ts    chat client (calls api/ranch-ai)
 services/submissionsService.ts  writes form submissions to Supabase
 api/notify-submission.ts     Vercel serverless fn — emails on new submission
-api/ranch-ai.ts              Vercel serverless fn — Ranger chat via AI Gateway
+api/ranch-ai.ts              Vercel serverless fn — chat assistant via AI Gateway
 public/                      static assets
 Images to use/               raw source media (excluded from deploy)
 ```
@@ -91,7 +91,7 @@ The Supabase publishable key is safe in the browser: the anon role has
 These are **server-side only** (Vercel env, never the bundle) and are read by
 the functions in `api/`:
 
-- None for the Ranger chat assistant: `api/ranch-ai.ts` calls Gemini through
+- None for the chat assistant: `api/ranch-ai.ts` calls Gemini through
   **Vercel AI Gateway**, which authenticates with the deployment's OIDC token.
   Until 2026-12 a `GEMINI_API_KEY` was inlined into the client bundle; that
   key was public and must be deleted at aistudio.google.com/apikey and from
