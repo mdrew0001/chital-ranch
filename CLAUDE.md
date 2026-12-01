@@ -23,7 +23,7 @@ Live services:
 ## Stack
 
 - **Vite 6** + **React 19** + TypeScript (`~5.8`), ESM (`"type": "module"`)
-- **react-router-dom 6.22** for routing, `lucide-react` for icons
+- **react-router-dom 6.30** for routing, `lucide-react` for icons
 - **Tailwind via CDN** — configured inline in `index.html`, not a build step.
   There is no `tailwind.config.js` on disk; edit the `tailwind.config` object
   in `index.html` to change theme tokens.
