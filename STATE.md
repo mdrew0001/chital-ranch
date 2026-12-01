@@ -6,6 +6,21 @@ read it at the start of one.
 
 ---
 
+## 2026-12-01 (evening): Security work done, Phase 1 of the refresh live
+
+**Plan of record:** Google Drive, Claude / Harnus / "3 - Website Refresh Plan
+(CR Fallow)". Goal: more buyer inquiries. Phase 2 (content) is next and needs
+Michael's animals, availability and photos.
+
+**Shipped to main and verified live:** Gemini key removed (chat uses Vercel
+AI Gateway), security headers, dependency fixes, Supabase restored plus a
+daily keep-alive cron, real URLs (BrowserRouter) with hash redirect, per-page
+SEO HTML + sitemap + robots, the For Sale inquiry fix, Tailwind as a build
+step, compressed media, Vercel Analytics, and a chat with no named character
+that never says "Howdy".
+
+---
+
 ## 2026-12-01: Harnus takes over oversight
 
 **Why:** Michael set up Harnus, a cloud business agent, to oversee everything,
