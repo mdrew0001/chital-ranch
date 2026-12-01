@@ -45,7 +45,7 @@ const Hero: React.FC = () => {
               <img
                 src="/images/hd.jpg"
                 alt="HD (Hippity Dippity), chocolate fallow herd sire at CR Fallow"
-                className="rounded-lg shadow-2xl w-full object-cover h-[600px]"
+                className="rounded-lg shadow-2xl w-full h-auto lg:h-[600px] object-cover"
               />
               <div className="absolute bottom-8 right-[-20px] bg-white p-6 shadow-xl rounded-lg max-w-xs hidden md:block border-l-4 border-ranch-gold">
                 <p className="font-serif text-ranch-navy italic text-lg">"Quality you can see in the pasture."</p>
