@@ -1,7 +1,24 @@
 # Chital Ranch
 
-Marketing site for Chital Ranch (axis/fallow deer breeder). Static React SPA
-on Vercel, with one serverless function for form-submission email alerts.
+Marketing site for Chital Ranch, which does business as **CR Fallow**
+(chocolate fallow deer breeder, Floresville, TX). Static React SPA on Vercel,
+with one serverless function for form-submission email alerts.
+
+## Harnus
+
+This repository is one of the areas overseen by **Harnus**, Michael's business
+agent ("the god of productivity"). Harnus's master instructions and task list
+are in Google Drive under `Claude / Harnus`: **1 - Harnus Instructions** and
+**2 - Open Items**. Read them through the Google Drive connector, check website
+items in Open Items before starting work here, and follow their hard rules.
+For this repo, the most important rule is that merging to `main` ships the
+live site, so it needs Michael's OK.
+
+Live services:
+- Supabase project **CR Fallow** (ref `jfgpcmtmziocxagpenmp`) holds
+  `form_submissions`. Free-tier projects pause after about a week idle, which
+  breaks the forms. Check its status first if submissions stop arriving.
+- Vercel team `michael-drews-projects-5c52a6f2`.
 
 ## Stack
 

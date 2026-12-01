@@ -6,6 +6,26 @@ read it at the start of one.
 
 ---
 
+## 2026-12-01: Harnus takes over oversight
+
+**Why:** Michael set up Harnus, a cloud business agent, to oversee everything,
+including this website. Supabase, Vercel, Google Docs and Sheets connectors are
+now connected.
+
+**Found:**
+- Supabase project **CR Fallow** is **INACTIVE (paused)**. The contact and
+  visit forms write to it, so submissions are probably failing. Restoring it
+  needs Michael's OK.
+- The Vercel connector needs team access approved for
+  `michael-drews-projects-5c52a6f2` before deployments can be read.
+- This setup commit (from the 2026-09-21 session) was never merged to `main`.
+  It is carried forward on `claude/relaxed-cray-r35twl`.
+- Branch `spell-out-county-road-landing-pages` (one copy fix) is also unmerged.
+
+The website task list now lives in the Harnus **Open Items** doc in Drive.
+
+---
+
 ## 2026-09-21 — Cloud-first setup for iPad work
 
 **Why:** Local WSL terminal sessions on the workstation kept getting
