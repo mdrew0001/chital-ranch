@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,6 +9,9 @@ import Visit from './components/Visit';
 import Contact from './components/Contact';
 import RanchAI from './components/RanchAI';
 import LandingPagesIndex from './components/LandingPagesIndex';
+import PageMeta from './components/PageMeta';
+import { Analytics } from '@vercel/analytics/react';
+import ContactPage from './components/ContactPage';
 
 // SEO Landing Pages
 import {
@@ -43,6 +46,7 @@ const App: React.FC = () => {
   return (
     <Router>
       <ScrollToTop />
+      <PageMeta />
       <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col">
         <Navigation />
         <main className="flex-grow">
@@ -52,6 +56,7 @@ const App: React.FC = () => {
             <Route path="/herd" element={<Herd />} />
             <Route path="/sale" element={<ForSale />} />
             <Route path="/visit" element={<Visit />} />
+            <Route path="/contact" element={<ContactPage />} />
 
             {/* SEO Landing Pages */}
             <Route path="/chocolate-fallow-deer-for-sale-texas" element={<ChocolateFallowDeerForSaleTexas />} />
@@ -74,6 +79,7 @@ const App: React.FC = () => {
         </main>
         <Contact />
         <RanchAI />
+        <Analytics />
       </div>
     </Router>
   );

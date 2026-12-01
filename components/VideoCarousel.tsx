@@ -87,6 +87,7 @@ const VideoCarousel: React.FC = () => {
                 }`}
                 muted={isMuted}
                 playsInline
+                preload={index === currentIndex ? 'auto' : 'metadata'}
                 onEnded={handleVideoEnd}
               />
             ))}

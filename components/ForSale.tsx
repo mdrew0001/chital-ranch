@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Animal } from '../types';
 import { Filter, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { openContact, interestForAnimalType } from './contactIntent';
 
 const MOCK_ANIMALS: Animal[] = [
   {
@@ -142,12 +142,18 @@ const ForSale: React.FC = () => {
                       {animal.description}
                     </p>
                     <div className="pt-4 border-t border-slate-100">
-                      <Link 
-                        to="/contact"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openContact({
+                            interest: interestForAnimalType(animal.type),
+                            message: `I'm interested in ${animal.name}. Please send details and availability.`,
+                          })
+                        }
                         className="flex items-center justify-center gap-2 w-full text-center bg-ranch-navy text-white py-3 rounded hover:bg-slate-800 transition-colors text-sm font-bold uppercase tracking-wider"
                       >
                         Inquire Interest <ArrowRight size={16} />
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -204,9 +210,9 @@ const ForSale: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 text-center text-white">
             <h2 className="text-2xl font-bold font-serif mb-4">Ready to Talk?</h2>
             <p className="mb-8">Contact us anytime to discuss herd goals, availability, or breeding plans.</p>
-            <Link to="/contact" className="inline-block bg-white text-ranch-gold px-8 py-3 rounded font-bold uppercase hover:bg-slate-100 transition-colors">
+            <button type="button" onClick={() => openContact()} className="inline-block bg-white text-ranch-gold px-8 py-3 rounded font-bold uppercase hover:bg-slate-100 transition-colors">
                 Contact Us
-            </Link>
+            </button>
         </div>
       </section>
     </div>

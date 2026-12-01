@@ -23,10 +23,18 @@ Live services:
 ## Stack
 
 - **Vite 6** + **React 19** + TypeScript (`~5.8`), ESM (`"type": "module"`)
-- **react-router-dom 6.30** for routing, `lucide-react` for icons
-- **Tailwind via CDN** — configured inline in `index.html`, not a build step.
-  There is no `tailwind.config.js` on disk; edit the `tailwind.config` object
-  in `index.html` to change theme tokens.
+- **react-router-dom 6.30** with `BrowserRouter` (real URLs like `/sale`).
+  Until 2026-12 the site used hash URLs (`/#/sale`); `index.tsx` redirects
+  those. `vercel.json` rewrites unknown paths to `index.html`.
+- `lucide-react` for icons
+- **Tailwind CSS 3** as a PostCSS build step: theme tokens in
+  `tailwind.config.js`, directives and base styles in `index.css`.
+- **SEO:** per-page title, description and share image live in
+  `seo/pages.json`. `components/PageMeta.tsx` applies them on navigation, and
+  `scripts/prerender-meta.mjs` (run by `npm run build`) writes a static
+  `dist/<page>/index.html` per route plus `sitemap.xml` and `robots.txt`.
+  **Add a new route to `seo/pages.json` too.**
+- **Vercel Analytics** (`@vercel/analytics`) for visitor stats
 - **Supabase** (`@supabase/supabase-js`) receives contact + visit form submissions
 - **Vercel AI Gateway** (`ai` SDK, model `google/gemini-2.5-flash`) powers the
   Ranger chat assistant from `api/ranch-ai.ts`
@@ -37,7 +45,7 @@ Live services:
 ```bash
 npm install        # install deps (the SessionStart hook does this on web)
 npm run dev        # vite dev server on port 3000, host 0.0.0.0
-npm run build      # production build to dist/
+npm run build      # production build to dist/ + per-page HTML, sitemap
 npm run preview    # serve the built output
 npx tsc --noEmit   # typecheck — there is no lint script
 ```
@@ -50,7 +58,11 @@ automated check; run it before committing. `npm run build` is the fuller check.
 ```
 App.tsx                      route definitions
 index.tsx                    React entry point
-index.html                   HTML shell + inline Tailwind config
+index.html                   HTML shell
+index.css                    Tailwind directives + base styles
+seo/pages.json               per-page titles, descriptions, share images
+scripts/prerender-meta.mjs   post-build: per-page HTML, sitemap.xml, robots.txt
+components/contactIntent.ts  openContact(): scroll to + pre-fill footer form
 components/                  page + section components (Hero, Herd, ForSale,
                              Contact, Visit, About, RanchAI, Navigation, ...)
 components/landing/          standalone landing pages
@@ -91,8 +103,8 @@ the functions in `api/`:
 Never add a secret to `define`. Locally, copy `.env.example` to `.env.local`.
 
 `vercel.json` sets security headers (HSTS, nosniff, frame denial, referrer and
-permissions policies). There is deliberately no Content-Security-Policy yet,
-because Tailwind is loaded from a CDN with an inline config.
+permissions policies). There is no Content-Security-Policy yet.
+`vercel.json` also holds the SPA rewrite and the daily `/api/keep-alive` cron.
 
 ## Deploy
 

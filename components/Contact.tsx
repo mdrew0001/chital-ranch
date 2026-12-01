@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { CONTACT_INTENT_EVENT, ContactIntent } from './contactIntent';
 import { ContactFormData } from '../types';
 import { submitContactForm, HONEYPOT_FIELD_NAME } from '../services/submissionsService';
 import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react';
@@ -15,6 +16,20 @@ const Contact: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+
+  // Other pages can open this form pre-filled (see contactIntent.ts).
+  useEffect(() => {
+    const onIntent = (e: Event) => {
+      const { interest, message } = (e as CustomEvent<ContactIntent>).detail ?? {};
+      setFormData(prev => ({
+        ...prev,
+        interest: interest ?? prev.interest,
+        message: prev.message || message || '',
+      }));
+    };
+    window.addEventListener(CONTACT_INTENT_EVENT, onIntent);
+    return () => window.removeEventListener(CONTACT_INTENT_EVENT, onIntent);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +107,7 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form Column */}
-          <div className="bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-xl">
+          <div id="contact-form" className="scroll-mt-24 bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-xl">
             <h3 className="text-2xl font-serif font-bold text-white mb-2">Ready to Talk?</h3>
             <p className="text-slate-400 mb-6">Contact us anytime to discuss herd goals, availability, or breeding plans.</p>
             <form onSubmit={handleSubmit} className="space-y-4">
