@@ -53,9 +53,10 @@ index.html                   HTML shell + inline Tailwind config
 components/                  page + section components (Hero, Herd, ForSale,
                              Contact, Visit, About, RanchAI, Navigation, ...)
 components/landing/          standalone landing pages
-services/geminiService.ts    RanchAI client
+services/geminiService.ts    Ranger chat client (calls api/ranch-ai)
 services/submissionsService.ts  writes form submissions to Supabase
 api/notify-submission.ts     Vercel serverless fn — emails on new submission
+api/ranch-ai.ts              Vercel serverless fn — Ranger chat, holds the Gemini key
 public/                      static assets
 Images to use/               raw source media (excluded from deploy)
 ```
@@ -63,31 +64,32 @@ Images to use/               raw source media (excluded from deploy)
 ## Environment variables
 
 Vite does **not** use the usual `VITE_` prefix here. `vite.config.ts` uses
-`loadEnv` + `define` to inline four values at build time, so they are baked
-into the client bundle:
+`loadEnv` + `define` to inline values at build time, so **anything listed in
+`define` is public**. Only browser-safe values belong there:
 
 | Variable | Used by |
 |---|---|
-| `GEMINI_API_KEY` | RanchAI (also exposed as `process.env.API_KEY`) |
 | `SUPABASE_URL` | `services/submissionsService.ts` |
 | `SUPABASE_PUBLISHABLE_KEY` | `services/submissionsService.ts` |
 
-The Supabase publishable key is safe in the browser — the anon role has
-`INSERT` on `form_submissions` and nothing else. **`GEMINI_API_KEY` is also
-inlined into the client bundle**, so it is exposed to anyone who views source.
-Treat it as a public, quota-limited key; do not reuse a privileged one.
+The Supabase publishable key is safe in the browser: the anon role has
+`INSERT` on `form_submissions` and nothing else.
 
-These four are **server-side only** (Vercel env, never the bundle) and are
-consumed by `api/notify-submission.ts`. They are *not* in `.env.example`:
+These are **server-side only** (Vercel env, never the bundle) and are read by
+the functions in `api/`:
 
-- `SUBMISSION_WEBHOOK_SECRET` — shared secret the webhook caller must present
-- `RESEND_API_KEY` — Resend transactional email
-- `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` — alert addresses
+- `GEMINI_API_KEY`: the Ranger chat assistant (`api/ranch-ai.ts`). Until
+  2026-12 this key was inlined into the client bundle; it was moved
+  server-side and the old key must be rotated.
+- `SUBMISSION_WEBHOOK_SECRET`: shared secret the Supabase webhook presents
+- `RESEND_API_KEY`: Resend transactional email
+- `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM`: alert addresses
 
-Locally: copy `.env.example` to `.env.local`. On Claude Code for web: set them
-in the environment config at claude.ai/code — a fresh container has no
-`.env.local`, so the build inlines empty strings and Supabase/RanchAI silently
-no-op without them.
+Never add a secret to `define`. Locally, copy `.env.example` to `.env.local`.
+
+`vercel.json` sets security headers (HSTS, nosniff, frame denial, referrer and
+permissions policies). There is deliberately no Content-Security-Policy yet,
+because Tailwind is loaded from a CDN with an inline config.
 
 ## Deploy
 
