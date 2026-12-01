@@ -69,7 +69,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       system: SYSTEM_INSTRUCTION,
       prompt: message,
       temperature: 0.7,
-      maxOutputTokens: 400,
+      // Gemini 2.5 Flash "thinks" before answering, and those hidden tokens
+      // count against maxOutputTokens, which cut replies off mid-sentence.
+      // Short ranch answers don't need it, so turn thinking off.
+      maxOutputTokens: 800,
+      providerOptions: {
+        google: { thinkingConfig: { thinkingBudget: 0 } },
+      },
     });
     return res.status(200).json({ text });
   } catch (error) {
