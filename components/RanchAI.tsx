@@ -47,7 +47,7 @@ const RanchAI: React.FC = () => {
       </button>
 
       {/* Chat Window */}
-      <div className={`fixed bottom-4 right-4 left-4 sm:bottom-6 sm:right-6 sm:left-auto z-50 sm:w-full max-w-md bg-white rounded-2xl shadow-2xl transition-all duration-300 transform origin-bottom-right overflow-hidden flex flex-col ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none h-0'}`} style={{ height: isOpen ? '500px' : '0' }}>
+      <div className={`fixed bottom-4 right-4 left-4 sm:bottom-6 sm:right-6 sm:left-auto z-50 sm:w-full max-w-md bg-white rounded-2xl shadow-2xl transition-all duration-300 transform origin-bottom-right overflow-hidden flex flex-col ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none h-0'}`} style={{ height: isOpen ? 'min(500px, calc(100dvh - 2rem))' : '0' }}>
         
         {/* Header */}
         <div className="bg-ranch-navy p-4 flex justify-between items-center">
@@ -96,7 +96,7 @@ const RanchAI: React.FC = () => {
             <input 
               type="text" 
               placeholder="Ask about our deer..." 
-              className="flex-1 px-4 py-2 rounded-full border border-slate-300 focus:border-ranch-gold focus:ring-1 focus:ring-ranch-gold outline-none text-sm"
+              className="flex-1 px-4 py-2 rounded-full border border-slate-300 focus:border-ranch-gold focus:ring-1 focus:ring-ranch-gold outline-none text-base sm:text-sm"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
             />
