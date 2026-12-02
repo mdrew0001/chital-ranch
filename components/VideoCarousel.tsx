@@ -98,8 +98,10 @@ const VideoCarousel: React.FC = () => {
         </div>
 
         {/* Main Video Display */}
-        <div className="relative max-w-4xl mx-auto">
-          <div className="relative aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
+        {/* The videos were filmed vertically on a phone, so the player is a
+            9:16 frame: full width on phones, a centered column on desktop. */}
+        <div className="relative w-full max-w-sm mx-auto">
+          <div className="relative aspect-[9/16] bg-black rounded-xl overflow-hidden shadow-2xl">
             {videos.map((video, index) => (
               <video
                 key={video.src}
@@ -130,22 +132,25 @@ const VideoCarousel: React.FC = () => {
                 )}
               </button>
 
-              {/* Bottom Controls */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between">
-                <div className="text-white">
-                  <h3 className="font-serif font-bold text-lg">{videos[currentIndex].title}</h3>
-                  <p className="text-sm text-slate-300">{currentIndex + 1} of {videos.length}</p>
-                </div>
-                <button
+              {/* Sound toggle sits top-right so the site's chat button can't cover it on phones */}
+              <button
                   onClick={toggleMute}
-                  className="bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-full p-3 transition-all"
+                  aria-label={isMuted ? 'Turn sound on' : 'Turn sound off'}
+                  className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm hover:bg-white/30 rounded-full p-3 transition-all"
                 >
                   {isMuted ? (
                     <VolumeX className="text-white" size={20} />
                   ) : (
                     <Volume2 className="text-white" size={20} />
                   )}
-                </button>
+              </button>
+
+              {/* Bottom Controls */}
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <div className="text-white">
+                  <h3 className="font-serif font-bold text-lg">{videos[currentIndex].title}</h3>
+                  <p className="text-sm text-slate-300">{currentIndex + 1} of {videos.length}</p>
+                </div>
               </div>
             </div>
           </div>
