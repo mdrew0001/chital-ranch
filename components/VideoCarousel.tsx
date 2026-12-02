@@ -5,13 +5,17 @@ interface VideoItem {
   src: string;
   title: string;
   poster: string;
+  // Which part of the vertical video to keep in the wide frame.
+  focus: string;
 }
 
 // Order matters: the first video is the one visitors see first.
 const videos: VideoItem[] = [
-  { src: '/videos/video3.mp4', title: 'CR Fallow', poster: '/images/video-posters/video3.jpg' },
-  { src: '/videos/video1.mp4', title: 'Ranch Life', poster: '/images/video-posters/video1.jpg' },
-  { src: '/videos/video2.mp4', title: 'Our Herd', poster: '/images/video-posters/video2.jpg' },
+  // video3 looks best centered (shows the buck's lower body); the other two
+  // look best with the crop aimed higher to keep antlers in frame.
+  { src: '/videos/video3.mp4', title: 'CR Fallow', poster: '/images/video-posters/video3.jpg', focus: 'object-center' },
+  { src: '/videos/video1.mp4', title: 'Ranch Life', poster: '/images/video-posters/video1.jpg', focus: 'object-[50%_38%]' },
+  { src: '/videos/video2.mp4', title: 'Our Herd', poster: '/images/video-posters/video2.jpg', focus: 'object-[50%_38%]' },
 ];
 
 const VideoCarousel: React.FC = () => {
@@ -99,8 +103,8 @@ const VideoCarousel: React.FC = () => {
 
         {/* Main Video Display */}
         {/* Wide 16:9 frame for a dramatic look. The videos were filmed
-            vertically, so object-cover crops them; the crop is aimed above
-            center (38%) to keep antlers in frame. */}
+            vertically, so object-cover crops them; each video's `focus` sets
+            which part stays in frame. */}
         <div className="relative max-w-4xl mx-auto">
           <div className="relative aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
             {videos.map((video, index) => (
@@ -108,7 +112,7 @@ const VideoCarousel: React.FC = () => {
                 key={video.src}
                 ref={(el) => { videoRefs.current[index] = el; }}
                 src={video.src}
-                className={`absolute inset-0 w-full h-full object-cover object-[50%_38%] transition-opacity duration-500 ${
+                className={`absolute inset-0 w-full h-full object-cover ${video.focus} transition-opacity duration-500 ${
                   index === currentIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
                 poster={video.poster}
