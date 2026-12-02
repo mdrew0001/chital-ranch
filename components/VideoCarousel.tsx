@@ -4,12 +4,14 @@ import { Play, Pause, ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide
 interface VideoItem {
   src: string;
   title: string;
+  poster: string;
 }
 
+// Order matters: the first video is the one visitors see first.
 const videos: VideoItem[] = [
-  { src: '/videos/video1.mp4', title: 'Ranch Life' },
-  { src: '/videos/video2.mp4', title: 'Our Herd' },
-  { src: '/videos/video3.mp4', title: 'CR Fallow' },
+  { src: '/videos/video3.mp4', title: 'CR Fallow', poster: '/images/video-posters/video3.jpg' },
+  { src: '/videos/video1.mp4', title: 'Ranch Life', poster: '/images/video-posters/video1.jpg' },
+  { src: '/videos/video2.mp4', title: 'Our Herd', poster: '/images/video-posters/video2.jpg' },
 ];
 
 const VideoCarousel: React.FC = () => {
@@ -18,36 +20,51 @@ const VideoCarousel: React.FC = () => {
   const [isMuted, setIsMuted] = useState(true);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
-  const goToPrevious = () => {
-    const newIndex = currentIndex === 0 ? videos.length - 1 : currentIndex - 1;
-    pauseCurrentVideo();
-    setCurrentIndex(newIndex);
-    setIsPlaying(false);
+  const playVideo = (video: HTMLVideoElement) => {
+    video.muted = isMuted;
+    video.play().then(
+      () => setIsPlaying(true),
+      () => {
+        // Browsers can refuse to start a video with sound unless the visitor
+        // just tapped something. Fall back to muted rather than not playing.
+        if (!video.muted) {
+          video.muted = true;
+          setIsMuted(true);
+          video.play().then(() => setIsPlaying(true), () => setIsPlaying(false));
+        } else {
+          setIsPlaying(false);
+        }
+      },
+    );
   };
 
-  const goToNext = () => {
-    const newIndex = currentIndex === videos.length - 1 ? 0 : currentIndex + 1;
-    pauseCurrentVideo();
-    setCurrentIndex(newIndex);
-    setIsPlaying(false);
-  };
-
-  const pauseCurrentVideo = () => {
-    const currentVideo = videoRefs.current[currentIndex];
-    if (currentVideo) {
-      currentVideo.pause();
+  // Switch to another video. Moving to a video starts it playing.
+  const goTo = (index: number, autoplay = true) => {
+    const current = videoRefs.current[currentIndex];
+    if (current && index !== currentIndex) {
+      current.pause();
+      current.currentTime = 0;
+    }
+    setCurrentIndex(index);
+    const next = videoRefs.current[index];
+    if (next && autoplay) {
+      playVideo(next);
+    } else {
+      setIsPlaying(false);
     }
   };
 
+  const goToPrevious = () => goTo(currentIndex === 0 ? videos.length - 1 : currentIndex - 1);
+  const goToNext = () => goTo(currentIndex === videos.length - 1 ? 0 : currentIndex + 1);
+
   const togglePlay = () => {
     const currentVideo = videoRefs.current[currentIndex];
-    if (currentVideo) {
-      if (isPlaying) {
-        currentVideo.pause();
-      } else {
-        currentVideo.play();
-      }
-      setIsPlaying(!isPlaying);
+    if (!currentVideo) return;
+    if (isPlaying) {
+      currentVideo.pause();
+      setIsPlaying(false);
+    } else {
+      playVideo(currentVideo);
     }
   };
 
@@ -59,8 +76,14 @@ const VideoCarousel: React.FC = () => {
     }
   };
 
+  // When a video finishes, roll on to the next one. After the last video,
+  // go back to the first and stop rather than looping forever.
   const handleVideoEnd = () => {
-    setIsPlaying(false);
+    if (currentIndex < videos.length - 1) {
+      goTo(currentIndex + 1);
+    } else {
+      goTo(0, false);
+    }
   };
 
   return (
@@ -85,6 +108,7 @@ const VideoCarousel: React.FC = () => {
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
                   index === currentIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
+                poster={video.poster}
                 muted={isMuted}
                 playsInline
                 preload={index === currentIndex ? 'auto' : 'metadata'}
@@ -93,7 +117,7 @@ const VideoCarousel: React.FC = () => {
             ))}
 
             {/* Video Overlay Controls */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300">
+            <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300 ${isPlaying ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}>
               {/* Center Play Button */}
               <button
                 onClick={togglePlay}
@@ -146,22 +170,19 @@ const VideoCarousel: React.FC = () => {
           {videos.map((video, index) => (
             <button
               key={video.src}
-              onClick={() => {
-                pauseCurrentVideo();
-                setCurrentIndex(index);
-                setIsPlaying(false);
-              }}
+              onClick={() => goTo(index)}
+              aria-label={`Play ${video.title}`}
               className={`relative w-24 h-16 rounded-lg overflow-hidden transition-all ${
                 index === currentIndex
                   ? 'ring-2 ring-ranch-gold scale-105'
                   : 'opacity-60 hover:opacity-100'
               }`}
             >
-              <video
-                src={video.src}
+              <img
+                src={video.poster}
+                alt={video.title}
+                loading="lazy"
                 className="w-full h-full object-cover"
-                muted
-                preload="metadata"
               />
               <div className={`absolute inset-0 ${index === currentIndex ? 'bg-ranch-gold/20' : 'bg-black/30'}`} />
             </button>
@@ -173,11 +194,8 @@ const VideoCarousel: React.FC = () => {
           {videos.map((_, index) => (
             <button
               key={index}
-              onClick={() => {
-                pauseCurrentVideo();
-                setCurrentIndex(index);
-                setIsPlaying(false);
-              }}
+              onClick={() => goTo(index)}
+              aria-label={`Go to video ${index + 1}`}
               className={`w-2 h-2 rounded-full transition-all ${
                 index === currentIndex ? 'bg-ranch-gold w-6' : 'bg-slate-600 hover:bg-slate-500'
               }`}
