@@ -57,6 +57,14 @@ const MOCK_ANIMALS: Animal[] = [
 ];
 
 const ForSale: React.FC = () => {
+  // Only types that currently have listings get a button (no empty "Fawns").
+  const FILTERS = [
+    { type: 'All', label: 'All' },
+    { type: 'Buck', label: 'Bucks' },
+    { type: 'Doe', label: 'Does' },
+    { type: 'Fawn', label: 'Fawns' },
+    { type: 'Semen', label: 'Semen' },
+  ] as const;
   const [filter, setFilter] = useState<'All' | 'Buck' | 'Doe' | 'Fawn' | 'Semen'>('All');
 
   const filteredAnimals = filter === 'All'
@@ -87,7 +95,7 @@ const ForSale: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-4 overflow-x-auto">
           <Filter size={20} className="text-ranch-gold flex-shrink-0" />
           <span className="font-bold text-ranch-navy mr-2">Filter:</span>
-          {['All', 'Buck', 'Doe', 'Fawn', 'Semen'].map((type) => (
+          {FILTERS.filter((f) => f.type === 'All' || MOCK_ANIMALS.some((a) => a.type === f.type)).map(({ type, label }) => (
             <button
               key={type}
               onClick={() => setFilter(type as any)}
@@ -97,7 +105,7 @@ const ForSale: React.FC = () => {
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
-              {type === 'Semen' ? 'Semen' : `${type}s`}
+              {label}
             </button>
           ))}
         </div>
