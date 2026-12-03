@@ -1,6 +1,61 @@
 import React from 'react';
 import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 
+// Featured bucks on The Herd page. Never remove or replace a buck here
+// without Michael's OK; add new ones to the list.
+const FEATURED_BUCKS = [
+  {
+    name: 'HD',
+    subtitle: 'Hippity Dippity',
+    role: 'Herd Sire',
+    image: '/images/hd.jpg',
+    alt: 'HD (Hippity Dippity), chocolate fallow herd sire at CR Fallow',
+    focus: 'object-top',
+    points: ['Heavy Mass Genetics', 'Proven Performance', 'Wide Palmation'],
+    note: 'Known for passing on exceptional palm width and consistent chocolate coloring.',
+  },
+  {
+    name: 'Bomber',
+    subtitle: 'American Made over Midnight',
+    role: 'Herd Sire',
+    image: '/images/new-buck.jpg',
+    alt: 'Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made',
+    focus: 'object-[50%_85%]',
+    points: ['Heavy Palmation', 'Deep Chocolate Color', 'Strong Frame', '3 Years Old'],
+    note: 'Sired by American Made, out of a Midnight daughter. Our newest herd sire.',
+  },
+  {
+    name: 'Snickers',
+    subtitle: '',
+    role: 'Breeder Buck',
+    image: '/images/buck-front.png',
+    alt: 'Snickers, chocolate fallow breeder buck at CR Fallow',
+    focus: 'object-center',
+    points: ['Deep Chocolate', 'Exceptional Frame', 'South Texas Hardy'],
+    note: 'A proven sire in our program. We have does, bucks and semen out of Snickers.',
+  },
+  {
+    name: 'Mudslide',
+    subtitle: 'Avalanche son',
+    role: 'Breeder Buck',
+    image: '/images/mudslide.jpg',
+    alt: 'Mudslide, chocolate fallow breeder buck at CR Fallow, an Avalanche son',
+    focus: 'object-center',
+    points: ['Sired by Avalanche', 'Proven Breeder', 'Semen Available'],
+    note: 'A foundation buck in our program and the sire of B-28.',
+  },
+  {
+    name: 'B-28',
+    subtitle: 'Mudslide son',
+    role: 'Young Buck',
+    image: '/images/b-28.jpg',
+    alt: 'B-28, 2-year-old chocolate fallow buck at CR Fallow, a Mudslide son',
+    focus: 'object-center',
+    points: ['Sired by Mudslide', '2 Years Old', 'Strong Palmation'],
+    note: 'The next generation of our program, out of Mudslide.',
+  },
+];
+
 const Herd: React.FC = () => {
   return (
     <div className="pt-20">
@@ -94,57 +149,34 @@ const Herd: React.FC = () => {
             <p className="text-slate-400 mt-4 max-w-2xl mx-auto">The foundation of our breeding program. These bucks represent the quality and consistency we're known for.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl">
-              <div className="h-80 overflow-hidden">
-                <img
-                  src="/images/hd.jpg"
-                  alt="HD (Hippity Dippity), chocolate fallow herd sire at CR Fallow"
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <div className="flex justify-between items-center mb-4">
-                  <div>
-                    <h3 className="text-2xl font-serif font-bold text-ranch-gold">HD</h3>
-                    <p className="text-slate-400 text-sm">Hippity Dippity</p>
-                  </div>
-                  <span className="bg-slate-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">Herd Sire</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+            {FEATURED_BUCKS.map((buck) => (
+              <div key={buck.name} className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl flex flex-col">
+                <div className="h-72 overflow-hidden">
+                  <img
+                    src={buck.image}
+                    alt={buck.alt}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${buck.focus} hover:scale-105 transition-transform duration-500`}
+                  />
                 </div>
-                <ul className="space-y-2 text-slate-300 mb-6">
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Heavy Mass Genetics</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Proven Performance</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Wide Palmation</li>
-                </ul>
-                <p className="text-slate-400 italic">Known for passing on exceptional palm width and consistent chocolate coloring.</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl">
-              <div className="h-80 overflow-hidden">
-                <img
-                  src="/images/new-buck.jpg"
-                  alt="Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made"
-                  className="w-full h-full object-cover object-[50%_85%] hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-8">
-                <div className="flex justify-between items-center mb-4">
-                  <div>
-                    <h3 className="text-2xl font-serif font-bold text-ranch-gold">Bomber</h3>
-                    <p className="text-slate-400 text-sm">American Made &times; Midnight</p>
+                <div className="p-8 flex-1 flex flex-col">
+                  <div className="flex justify-between items-start gap-3 mb-4">
+                    <div>
+                      <h3 className="text-2xl font-serif font-bold text-ranch-gold">{buck.name}</h3>
+                      {buck.subtitle && <p className="text-slate-400 text-sm">{buck.subtitle}</p>}
+                    </div>
+                    <span className="bg-slate-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider whitespace-nowrap">{buck.role}</span>
                   </div>
-                  <span className="bg-slate-700 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">New Herd Sire</span>
+                  <ul className="space-y-2 text-slate-300 mb-6">
+                    {buck.points.map((point) => (
+                      <li key={point} className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full flex-shrink-0"></span> {point}</li>
+                    ))}
+                  </ul>
+                  <p className="text-slate-400 italic mt-auto">{buck.note}</p>
                 </div>
-                <ul className="space-y-2 text-slate-300 mb-6">
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Heavy Palmation</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Deep Chocolate Color</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Strong Frame</li>
-                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full"></span> Young Buck, 3 Years Old</li>
-                </ul>
-                <p className="text-slate-400 italic">Sired by American Made, out of a Midnight daughter. Our newest herd sire, and only three years old.</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
