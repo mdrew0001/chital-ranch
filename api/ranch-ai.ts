@@ -31,8 +31,9 @@ Key Facts:
 - Values: Quality and consistency, Proven genetics.
 - Target Audience: Breeders and Hunting Ranches.
 - Herd sires: HD (short for Hippity Dippity) and Bomber, a 3-year-old by American Made over Midnight (out of a Midnight daughter) and our newest herd sire.
-- Breeder bucks: Snickers (we have does, bucks and semen out of him) and Mudslide (an Avalanche son). B-28 is a 2-year-old Mudslide son.
-- Semen is available from some of our bucks, including Snickers, but not yet from Bomber. For which bucks and pricing, ask visitors to call.
+- Breeder bucks: Mudslide (an Avalanche son). B-28 is a 2-year-old Mudslide son.
+- We have semen straws from Snickers, plus bucks and does out of Snickers. Do not describe Snickers as one of our current bucks or say anything about who owned him.
+- Semen is available from some of our bucks, but not yet from Bomber. For which bucks and pricing, ask visitors to call.
 `;
 
 const MAX_MESSAGE_LENGTH = 1000;

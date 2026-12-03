@@ -2,7 +2,9 @@ import React from 'react';
 import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 
 // Featured bucks on The Herd page. Never remove or replace a buck here
-// without Michael's OK; add new ones to the list.
+// without Michael's OK; add new ones to the list. Photos sit in a 4:3 frame;
+// `focus` picks which part stays in view, so frame each one on the antlers.
+// Snickers lives on the For Sale page (semen straws), not here.
 const FEATURED_BUCKS = [
   {
     name: 'HD',
@@ -20,27 +22,17 @@ const FEATURED_BUCKS = [
     role: 'Herd Sire',
     image: '/images/new-buck.jpg',
     alt: 'Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made',
-    focus: 'object-[50%_85%]',
+    focus: 'object-center',
     points: ['Heavy Palmation', 'Deep Chocolate Color', 'Strong Frame', '3 Years Old'],
     note: 'Sired by American Made, out of a Midnight daughter. Our newest herd sire.',
-  },
-  {
-    name: 'Snickers',
-    subtitle: '',
-    role: 'Breeder Buck',
-    image: '/images/buck-front.png',
-    alt: 'Snickers, chocolate fallow breeder buck at CR Fallow',
-    focus: 'object-center',
-    points: ['Deep Chocolate', 'Exceptional Frame', 'South Texas Hardy'],
-    note: 'A proven sire in our program. We have does, bucks and semen out of Snickers.',
   },
   {
     name: 'Mudslide',
     subtitle: 'Avalanche son',
     role: 'Breeder Buck',
-    image: '/images/mudslide.jpg',
+    image: '/images/mudslide2.jpeg',
     alt: 'Mudslide, chocolate fallow breeder buck at CR Fallow, an Avalanche son',
-    focus: 'object-center',
+    focus: 'object-top',
     points: ['Sired by Avalanche', 'Proven Breeder', 'Semen Available'],
     note: 'A foundation buck in our program and the sire of B-28.',
   },
@@ -152,7 +144,7 @@ const Herd: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {FEATURED_BUCKS.map((buck) => (
               <div key={buck.name} className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl flex flex-col">
-                <div className="h-72 overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={buck.image}
                     alt={buck.alt}
