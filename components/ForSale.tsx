@@ -11,7 +11,7 @@ const MOCK_ANIMALS: Animal[] = [
     age: 'Various',
     price: 'Contact for Pricing',
     description: 'Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.',
-    imageUrl: '/images/medslideclose.jpg',
+    imageUrl: '/images/medslideclose.jpg', // Mudslide: for sale this season (Michael, 12/4)
     status: 'Available'
   },
   {
@@ -42,7 +42,7 @@ const MOCK_ANIMALS: Animal[] = [
     price: 'Contact for Pricing',
     description: 'Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.',
     imageUrl: '/images/herd-grazing.jpg',
-    status: 'Inquire'
+    status: 'Available'
   },
   {
     id: '5',
