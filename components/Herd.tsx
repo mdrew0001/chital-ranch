@@ -5,7 +5,8 @@ import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 // without Michael's OK; add new ones to the list. Photos sit in a 4:3 frame;
 // `focus` picks which part stays in view, so frame each one on the antlers.
 // Keep every card the same shape: pedigree in the subtitle, age in the photo
-// label ("<name> at N yo"), four bullets describing what the photo shows
+// label ("<name> at N yo", only for bucks 4 and under; age matters less after
+// that), four bullets describing what the photo shows
 // (antlers first, then color and frame), and a one-line story in the note.
 // Say each fact once.
 // Snickers lives on the For Sale page (semen straws), not here.
