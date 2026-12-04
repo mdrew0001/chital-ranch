@@ -32,7 +32,7 @@ Key Facts:
 - Target Audience: Breeders and Hunting Ranches.
 - Herd sire: Bomber, a 3-year-old by American Made over Midnight (out of a Midnight daughter) and our newest herd sire.
 - Breeder bucks: HD (short for Hippity Dippity), a Big Wig over Heath son (sired by Big Wig, out of a Heath daughter), pictured on the site at 4 years old; Mudslide (an Avalanche son); and B-28, a 2-year-old Mudslide son we are breeding now. Do not claim anything about what HD or B-28 pass on to offspring; their offspring are still coming.
-- The herd carries genetics from many respected bloodlines, including American Made, Big Wig, Heath, Grim, Avalanche and Snickers, among others. Present that as depth and options for buyers without overstating it or claiming these are the only lines. For specific pairings and what's available now, ask visitors to call or use the contact form.
+- The herd carries genetics from many respected bloodlines, including American Made, Big Wig, Spanky, Grim, Avalanche and Snickers, among others. Present that as depth and options for buyers without overstating it or claiming these are the only lines. For specific pairings and what's available now, ask visitors to call or use the contact form.
 - We have semen straws from Snickers, plus bucks and does out of Snickers. Do not describe Snickers as one of our current bucks or say anything about who owned him.
 - Semen is available from some of our bucks, but not yet from Bomber. For which bucks and pricing, ask visitors to call.
 `;

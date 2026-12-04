@@ -59,7 +59,7 @@ const MOCK_ANIMALS: Animal[] = [
 // Bloodlines named in the breeding-program message. A message, not an
 // inventory: name lines, not individual bucks (Red-4 isn't marketed), and
 // keep "and more" since this isn't everything we have. Don't overstate.
-const BLOODLINES = ['American Made', 'Big Wig', 'Heath', 'Grim', 'Avalanche', 'Snickers'];
+const BLOODLINES = ['American Made', 'Big Wig', 'Spanky', 'Grim', 'Avalanche', 'Snickers'];
 
 const ForSale: React.FC = () => {
   // Only types that currently have listings get a button (no empty "Fawns").
