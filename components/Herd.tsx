@@ -51,7 +51,7 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     image: '/images/mudslide2.jpeg',
     alt: 'Mudslide, chocolate fallow breeder buck at CR Fallow, an Avalanche son',
     focus: 'object-top',
-    points: ['Wide, Sweeping Spread', 'Long, Upswept Palms', 'Deep Chocolate Color', 'Proven Breeder, Semen Available'],
+    points: ['Wide, Sweeping Spread', 'Long, Upswept Palms', 'Deep Chocolate Color', 'Proven Breeder'],
     note: 'A foundation buck in our program and the sire of B-28.',
   },
   {
