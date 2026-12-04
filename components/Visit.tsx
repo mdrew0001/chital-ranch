@@ -78,7 +78,7 @@ const Visit: React.FC = () => {
                     </li>
                     <li className="flex items-start gap-3">
                         <CheckCircle className="text-ranch-gold shrink-0 mt-1" size={20} />
-                        <span className="text-slate-600">Up-close look at our herd sires and foundation does</span>
+                        <span className="text-slate-600">Up-close look at our herd sire, breeder bucks and foundation does</span>
                     </li>
                     <li className="flex items-start gap-3">
                         <CheckCircle className="text-ranch-gold shrink-0 mt-1" size={20} />

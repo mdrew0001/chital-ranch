@@ -22,7 +22,7 @@ const BreederBucksFallowDeerTexas: React.FC = () => {
       secondaryContent="The right breeder buck can transform your herd. Our bucks are known for passing on exceptional palm width, consistent chocolate coloring, and solid frames. We select for large-framed animals that produce robust offspring and maintain the genetic consistency that serious breeders demand."
       secondaryImage="/images/buck-front.png"
       calloutTitle="Breeder Bucks Available by Rotation"
-      calloutText="Contact us to discuss your breeding goals and see which of our herd sires might be the right fit for your program."
+      calloutText="Contact us to discuss your breeding goals and see which of our bucks might be the right fit for your program."
     />
   );
 };

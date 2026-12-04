@@ -4,6 +4,8 @@ import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 // Featured bucks on The Herd page. Never remove or replace a buck here
 // without Michael's OK; add new ones to the list. Photos sit in a 4:3 frame;
 // `focus` picks which part stays in view, so frame each one on the antlers.
+// Say each fact once: pedigree in the subtitle, traits and facts in the
+// bullets, the story in the note, age in the photo label or a bullet.
 // Snickers lives on the For Sale page (semen straws), not here.
 type FeaturedBuck = {
   name: string;
@@ -26,19 +28,19 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     alt: 'Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made',
     focus: 'object-center',
     points: ['Heavy Palmation', 'Deep Chocolate Color', 'Strong Frame', '3 Years Old'],
-    note: 'Sired by American Made, out of a Midnight daughter. Our newest herd sire.',
+    note: 'Our herd sire and the newest addition to our program.',
   },
   {
     name: 'HD',
-    subtitle: 'Hippity Dippity',
+    subtitle: 'Hippity Dippity · Big Wig over Heath',
     role: 'Breeder Buck',
     image: '/images/hd.jpg',
     caption: 'HD at 4 yo',
     alt: 'HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow, by Big Wig over Heath',
     focus: 'object-top',
-    points: ['Big Wig over Heath', 'Heavy Mass', 'Wide Palmation'],
+    points: ['Heavy Mass', 'Wide Palmation'],
     // Only claim what we can show: his offspring haven't proven anything yet.
-    note: 'Sired by Big Wig, out of a Heath daughter. The mass and palm width in this photo are HD at 4 years old.',
+    note: 'A breeder buck with the mass and palm width you see here.',
   },
   {
     name: 'Mudslide',
@@ -47,8 +49,8 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     image: '/images/mudslide2.jpeg',
     alt: 'Mudslide, chocolate fallow breeder buck at CR Fallow, an Avalanche son',
     focus: 'object-top',
-    points: ['Sired by Avalanche', 'Proven Breeder', 'Semen Available'],
-    note: 'A foundation buck in our program and the sire of B-28.',
+    points: ['Proven Breeder', 'Semen Available', 'Sire of B-28'],
+    note: 'A foundation buck in our program.',
   },
   {
     // Not a single-buck card: B-28 is pictured as one of several young bucks
@@ -60,8 +62,8 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     caption: 'B-28 at 2 yo',
     alt: 'B-28, a 2-year-old Mudslide son and one of the young bucks CR Fallow is breeding to',
     focus: 'object-center',
-    points: ['Young bucks in service now', 'Bred from our foundation lines', 'B-28: 2 years old, sired by Mudslide'],
-    note: "We're breeding to a group of exciting young bucks, and B-28 is one of them. We can't wait to see what they produce.",
+    points: ['Young bucks in service now', 'Bred from our foundation lines'],
+    note: "We're breeding to a group of exciting young bucks, B-28 among them. We can't wait to see what they produce.",
   },
 ];
 

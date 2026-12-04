@@ -40,7 +40,7 @@ const MOCK_ANIMALS: Animal[] = [
     type: 'Doe',
     age: 'Various',
     price: 'Contact for Pricing',
-    description: 'Exposed does bred to our top herd sires. Get a head start on your breeding program with proven genetics.',
+    description: 'Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.',
     imageUrl: '/images/herd-grazing.jpg',
     status: 'Inquire'
   },
@@ -134,17 +134,19 @@ const ForSale: React.FC = () => {
                       alt={animal.name} 
                       className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                     />
+                    {/* Red is for Sold only; "Inquire" (seasonal, ask first) is neutral. */}
                     <div className={`absolute top-4 right-4 px-3 py-1 rounded shadow-md text-xs font-bold uppercase tracking-wide ${
-                      animal.status === 'Available' ? 'bg-green-600 text-white' : 
-                      animal.status === 'Pending' ? 'bg-yellow-500 text-black' : 'bg-red-600 text-white'
+                      animal.status === 'Available' ? 'bg-green-600 text-white' :
+                      animal.status === 'Pending' ? 'bg-yellow-500 text-black' :
+                      animal.status === 'Sold' ? 'bg-red-600 text-white' : 'bg-ranch-navy text-white'
                     }`}>
                       {animal.status}
                     </div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex justify-between items-start mb-2">
+                    <div className="mb-2">
                       <h3 className="text-2xl font-bold font-serif text-ranch-navy">{animal.name}</h3>
-                      <span className="text-ranch-gold font-bold text-lg">{animal.price}</span>
+                      <span className="text-ranch-gold font-bold">{animal.price}</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs text-slate-400 uppercase tracking-wider mb-4">
                       <span className="bg-slate-100 px-2 py-1 rounded">{animal.type}</span>
@@ -232,7 +234,7 @@ const ForSale: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="w-2 h-2 bg-ranch-gold rounded-full mt-2 flex-shrink-0"></span>
-                  <span>Frozen semen from top herd sires</span>
+                  <span>Frozen semen from select bucks</span>
                 </li>
               </ul>
             </div>

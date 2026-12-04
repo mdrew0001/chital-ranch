@@ -19,10 +19,10 @@ const ChocolateFallowDoesForSale: React.FC = () => {
         "Various ages available"
       ]}
       secondaryTitle="The Foundation of Quality Genetics"
-      secondaryContent="We believe that a great trophy starts with a great mother. Our does are selected for superior maternal instincts, consistent chocolate coloration, and the ability to raise healthy, well-developed offspring. Whether you need open does or covered does bred to our top herd sires, we have options to fit your program."
+      secondaryContent="We believe that a great trophy starts with a great mother. Our does are selected for superior maternal instincts, consistent chocolate coloration, and the ability to raise healthy, well-developed offspring. Whether you need open does or covered does bred to our herd sire and breeder bucks, we have options to fit your program."
       secondaryImage="/images/herd-grazing.jpg"
       calloutTitle="Covered Does with Strong Color Traits"
-      calloutText="Get a head start on your breeding program with does already bred to our proven herd sires."
+      calloutText="Get a head start on your breeding program with does already bred to our herd sire and breeder bucks."
     />
   );
 };
