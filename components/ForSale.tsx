@@ -56,6 +56,18 @@ const MOCK_ANIMALS: Animal[] = [
   }
 ];
 
+// Bucks in the breeding program, so buyers can see which lines their stock
+// can come from. Keep in step with Featured Bucks on The Herd page. Claim only
+// pedigree and facts: what young bucks pass on hasn't been seen yet.
+const BLOODLINES = [
+  { name: 'Bomber', role: 'Herd Sire', line: 'American Made over Midnight' },
+  { name: 'HD', role: 'Breeder Buck', line: 'Big Wig over Heath' },
+  { name: 'Mudslide', role: 'Breeder Buck', line: 'Avalanche son. Semen available.' },
+  { name: 'B-28', role: 'Breeder Buck', line: 'Mudslide son' },
+  { name: 'Red-4', role: 'Breeder Buck', line: 'Grim son' },
+  { name: 'Snickers', role: 'Semen Straws', line: 'Straws, plus bucks and does out of Snickers' },
+];
+
 const ForSale: React.FC = () => {
   // Only types that currently have listings get a button (no empty "Fawns").
   const FILTERS = [
@@ -168,6 +180,43 @@ const ForSale: React.FC = () => {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Bloodlines */}
+      <section className="py-16 bg-ranch-navy">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-ranch-gold uppercase tracking-widest text-sm font-bold">Our Breeding Program</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mt-2 mb-4">Bloodlines Behind Our Stock</h2>
+            <p className="text-slate-300 max-w-2xl mx-auto">
+              We breed across several lines, so buyers have real options. Ask which pairings are available as bred does, fawns or young stock.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {BLOODLINES.map((b) => (
+              <div key={b.name} className="bg-slate-800 rounded-lg p-5 border-l-4 border-ranch-gold">
+                <div className="flex items-center justify-between gap-3 mb-1">
+                  <h3 className="text-xl font-serif font-bold text-ranch-gold">{b.name}</h3>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">{b.role}</span>
+                </div>
+                <p className="text-slate-300 text-sm">{b.line}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <button
+              type="button"
+              onClick={() =>
+                openContact({
+                  message: "I'd like to know which bloodlines and pairings you have available.",
+                })
+              }
+              className="inline-flex items-center gap-2 bg-ranch-gold text-white px-8 py-3 rounded font-bold uppercase tracking-wider hover:bg-amber-600 transition-colors text-sm"
+            >
+              Ask About Bloodlines <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
       </section>
 

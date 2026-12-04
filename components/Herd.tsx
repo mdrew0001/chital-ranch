@@ -19,17 +19,6 @@ type FeaturedBuck = {
 
 const FEATURED_BUCKS: FeaturedBuck[] = [
   {
-    name: 'HD',
-    subtitle: 'Hippity Dippity',
-    role: 'Breeder Buck',
-    image: '/images/hd.jpg',
-    caption: 'HD at 4 yo',
-    alt: 'HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow, by Big Wig over Heath',
-    focus: 'object-top',
-    points: ['Big Wig over Heath', 'Heavy Mass Genetics', 'Wide Palmation'],
-    note: 'Sired by Big Wig, out of a Heath daughter. Known for passing on exceptional palm width and consistent chocolate coloring.',
-  },
-  {
     name: 'Bomber',
     subtitle: 'American Made over Midnight',
     role: 'Herd Sire',
@@ -38,6 +27,18 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     focus: 'object-center',
     points: ['Heavy Palmation', 'Deep Chocolate Color', 'Strong Frame', '3 Years Old'],
     note: 'Sired by American Made, out of a Midnight daughter. Our newest herd sire.',
+  },
+  {
+    name: 'HD',
+    subtitle: 'Hippity Dippity',
+    role: 'Breeder Buck',
+    image: '/images/hd.jpg',
+    caption: 'HD at 4 yo',
+    alt: 'HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow, by Big Wig over Heath',
+    focus: 'object-top',
+    points: ['Big Wig over Heath', 'Heavy Mass', 'Wide Palmation'],
+    // Only claim what we can show: his offspring haven't proven anything yet.
+    note: 'Sired by Big Wig, out of a Heath daughter. The mass and palm width in this photo are HD at 4 years old.',
   },
   {
     name: 'Mudslide',
@@ -52,12 +53,12 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
   {
     name: 'B-28',
     subtitle: 'Mudslide son',
-    role: 'Young Buck',
+    role: 'Breeder Buck',
     image: '/images/b-28.jpg',
-    alt: 'B-28, 2-year-old chocolate fallow buck at CR Fallow, a Mudslide son',
+    alt: 'B-28, 2-year-old chocolate fallow breeder buck at CR Fallow, a Mudslide son',
     focus: 'object-center',
     points: ['Sired by Mudslide', '2 Years Old', 'Strong Palmation'],
-    note: 'The next generation of our program, out of Mudslide.',
+    note: "A young buck we're breeding now. We're excited to see what he produces.",
   },
 ];
 
