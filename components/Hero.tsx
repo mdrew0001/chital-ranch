@@ -44,9 +44,10 @@ const Hero: React.FC = () => {
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-ranch-gold/10 rounded-full -z-10"></div>
               <img
                 src="/images/hd.jpg"
-                alt="HD (Hippity Dippity), chocolate fallow herd sire at CR Fallow"
+                alt="HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow"
                 className="rounded-lg shadow-2xl w-full h-auto lg:h-[600px] object-cover"
               />
+              <span className="absolute top-4 left-4 bg-black/60 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">HD at 4 yo</span>
               <div className="absolute bottom-8 right-[-20px] bg-white p-6 shadow-xl rounded-lg max-w-xs hidden md:block border-l-4 border-ranch-gold">
                 <p className="font-serif text-ranch-navy italic text-lg">"Quality you can see in the pasture."</p>
               </div>

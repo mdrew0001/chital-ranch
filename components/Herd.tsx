@@ -5,16 +5,29 @@ import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 // without Michael's OK; add new ones to the list. Photos sit in a 4:3 frame;
 // `focus` picks which part stays in view, so frame each one on the antlers.
 // Snickers lives on the For Sale page (semen straws), not here.
-const FEATURED_BUCKS = [
+type FeaturedBuck = {
+  name: string;
+  subtitle: string;
+  role: string;
+  image: string;
+  caption?: string; // short label over the photo, e.g. the buck's age in it
+  alt: string;
+  focus: string;
+  points: string[];
+  note: string;
+};
+
+const FEATURED_BUCKS: FeaturedBuck[] = [
   {
     name: 'HD',
     subtitle: 'Hippity Dippity',
-    role: 'Herd Sire',
+    role: 'Breeder Buck',
     image: '/images/hd.jpg',
-    alt: 'HD (Hippity Dippity), chocolate fallow herd sire at CR Fallow',
+    caption: 'HD at 4 yo',
+    alt: 'HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow, by Big Wig over Heath',
     focus: 'object-top',
-    points: ['Heavy Mass Genetics', 'Proven Performance', 'Wide Palmation'],
-    note: 'Known for passing on exceptional palm width and consistent chocolate coloring.',
+    points: ['Big Wig over Heath', 'Heavy Mass Genetics', 'Wide Palmation'],
+    note: 'Sired by Big Wig, out of a Heath daughter. Known for passing on exceptional palm width and consistent chocolate coloring.',
   },
   {
     name: 'Bomber',
@@ -144,13 +157,16 @@ const Herd: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {FEATURED_BUCKS.map((buck) => (
               <div key={buck.name} className="bg-slate-800 rounded-xl overflow-hidden shadow-2xl flex flex-col">
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={buck.image}
                     alt={buck.alt}
                     loading="lazy"
                     className={`w-full h-full object-cover ${buck.focus} hover:scale-105 transition-transform duration-500`}
                   />
+                  {buck.caption && (
+                    <span className="absolute bottom-3 left-3 bg-black/60 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">{buck.caption}</span>
+                  )}
                 </div>
                 <div className="p-8 flex-1 flex flex-col">
                   <div className="flex justify-between items-start gap-3 mb-4">

@@ -22,10 +22,10 @@ const FeaturedBuckVideo: React.FC = () => {
     <section className="py-24 bg-ranch-navy">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-ranch-gold uppercase tracking-widest text-sm font-bold">New Herd Sire</span>
+          <span className="text-ranch-gold uppercase tracking-widest text-sm font-bold">Breeder Buck</span>
           <h2 className="text-4xl font-serif font-bold text-white mt-2 mb-4">Meet HD</h2>
           <p className="text-slate-400 max-w-2xl mx-auto">
-            HD &mdash; short for Hippity Dippity &mdash; is our newest breeder buck. Color, frame,
+            HD &mdash; short for Hippity Dippity &mdash; is a Big Wig over Heath son and one of our breeder bucks. Color, frame,
             and disposition are easier to judge in motion than in a photograph. Take a look.
           </p>
         </div>
@@ -45,13 +45,13 @@ const FeaturedBuckVideo: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsPlaying(true)}
-                aria-label="Play the video of HD, our newest breeder buck"
+                aria-label="Play the video of HD, one of our breeder bucks"
                 className="group absolute inset-0 w-full h-full"
               >
                 <img
                   src={thumb}
                   onError={() => setThumb(FALLBACK_THUMB)}
-                  alt="HD (Hippity Dippity), our newest breeder buck at CR Fallow"
+                  alt="HD (Hippity Dippity), breeder buck at CR Fallow"
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
                 />

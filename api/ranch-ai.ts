@@ -30,8 +30,8 @@ Key Facts:
 - CR Fallow specializes in Chocolate Fallow Deer.
 - Values: Quality and consistency, Proven genetics.
 - Target Audience: Breeders and Hunting Ranches.
-- Herd sires: HD (short for Hippity Dippity) and Bomber, a 3-year-old by American Made over Midnight (out of a Midnight daughter) and our newest herd sire.
-- Breeder bucks: Mudslide (an Avalanche son). B-28 is a 2-year-old Mudslide son.
+- Herd sire: Bomber, a 3-year-old by American Made over Midnight (out of a Midnight daughter) and our newest herd sire.
+- Breeder bucks: HD (short for Hippity Dippity), a Big Wig over Heath son (sired by Big Wig, out of a Heath daughter), pictured on the site at 4 years old; and Mudslide (an Avalanche son). B-28 is a 2-year-old Mudslide son.
 - We have semen straws from Snickers, plus bucks and does out of Snickers. Do not describe Snickers as one of our current bucks or say anything about who owned him.
 - Semen is available from some of our bucks, but not yet from Bomber. For which bucks and pricing, ask visitors to call.
 `;
