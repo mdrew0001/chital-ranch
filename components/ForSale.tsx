@@ -48,9 +48,9 @@ const MOCK_ANIMALS: Animal[] = [
     id: '5',
     name: 'Semen Straws',
     type: 'Semen',
-    age: 'N/A',
+    age: 'Various Sires',
     price: 'Contact for Pricing',
-    description: 'Frozen semen straws, including straws from Snickers (pictured). Expand your genetics without transporting live animals. We also have bucks and does out of Snickers. Ask which sires we currently have straws from.',
+    description: 'Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.',
     imageUrl: '/images/buck-front.png',
     status: 'Available'
   }

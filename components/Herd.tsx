@@ -4,8 +4,10 @@ import { Dna, Scale, Activity, Heart, Shield, Target } from 'lucide-react';
 // Featured bucks on The Herd page. Never remove or replace a buck here
 // without Michael's OK; add new ones to the list. Photos sit in a 4:3 frame;
 // `focus` picks which part stays in view, so frame each one on the antlers.
-// Say each fact once: pedigree in the subtitle, traits and facts in the
-// bullets, the story in the note, age in the photo label or a bullet.
+// Keep every card the same shape: pedigree in the subtitle, age in the photo
+// label ("<name> at N yo"), four bullets describing what the photo shows
+// (antlers first, then color and frame), and a one-line story in the note.
+// Say each fact once.
 // Snickers lives on the For Sale page (semen straws), not here.
 type FeaturedBuck = {
   name: string;
@@ -25,9 +27,10 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     subtitle: 'American Made over Midnight',
     role: 'Herd Sire',
     image: '/images/new-buck.jpg',
-    alt: 'Bomber, 3-year-old chocolate fallow herd sire at CR Fallow, by American Made',
+    caption: 'Bomber at 3 yo',
+    alt: 'Bomber at 3 years old, chocolate fallow herd sire at CR Fallow, by American Made over Midnight',
     focus: 'object-center',
-    points: ['Heavy Palmation', 'Deep Chocolate Color', 'Strong Frame', '3 Years Old'],
+    points: ['Deep, Heavy Palms', 'Long Points Along the Palm Edge', 'Dark Chocolate Coat', 'Big, Strong Frame'],
     note: 'Our herd sire and the newest addition to our program.',
   },
   {
@@ -38,9 +41,8 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     caption: 'HD at 4 yo',
     alt: 'HD (Hippity Dippity) at 4 years old, chocolate fallow breeder buck at CR Fallow, by Big Wig over Heath',
     focus: 'object-top',
-    points: ['Heavy Mass', 'Wide Palmation'],
-    // Only claim what we can show: his offspring haven't proven anything yet.
-    note: 'A breeder buck with the mass and palm width you see here.',
+    points: ['Exceptional Width and Height', 'Massive Palms with Long Points', 'Heavy Beams and Long Brow Tines', 'Rich Chocolate Color'],
+    note: 'Our biggest buck, and a standout in any pasture.',
   },
   {
     name: 'Mudslide',
@@ -49,8 +51,8 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     image: '/images/mudslide2.jpeg',
     alt: 'Mudslide, chocolate fallow breeder buck at CR Fallow, an Avalanche son',
     focus: 'object-top',
-    points: ['Proven Breeder', 'Semen Available', 'Sire of B-28'],
-    note: 'A foundation buck in our program.',
+    points: ['Wide, Sweeping Spread', 'Long, Upswept Palms', 'Deep Chocolate Color', 'Proven Breeder, Semen Available'],
+    note: 'A foundation buck in our program and the sire of B-28.',
   },
   {
     // Not a single-buck card: B-28 is pictured as one of several young bucks
@@ -60,9 +62,9 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     role: 'Breeding Now',
     image: '/images/b-28.jpg',
     caption: 'B-28 at 2 yo',
-    alt: 'B-28, a 2-year-old Mudslide son and one of the young bucks CR Fallow is breeding to',
+    alt: 'B-28 at 2 years old, a Mudslide son and one of the young bucks CR Fallow is breeding to',
     focus: 'object-center',
-    points: ['Young bucks in service now', 'Bred from our foundation lines'],
+    points: ['Young Bucks in Service Now', 'Bred from Our Foundation Lines', 'B-28: Well-Formed Palms for His Age', 'B-28: Good Height and Tine Length'],
     note: "We're breeding to a group of exciting young bucks, B-28 among them. We can't wait to see what they produce.",
   },
 ];
