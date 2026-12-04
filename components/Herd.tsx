@@ -51,14 +51,17 @@ const FEATURED_BUCKS: FeaturedBuck[] = [
     note: 'A foundation buck in our program and the sire of B-28.',
   },
   {
-    name: 'B-28',
-    subtitle: 'Mudslide son',
-    role: 'Breeder Buck',
+    // Not a single-buck card: B-28 is pictured as one of several young bucks
+    // we're breeding to. Keep it framed that way.
+    name: 'Up & Comers',
+    subtitle: 'Pictured: B-28, Mudslide son',
+    role: 'Breeding Now',
     image: '/images/b-28.jpg',
-    alt: 'B-28, 2-year-old chocolate fallow breeder buck at CR Fallow, a Mudslide son',
+    caption: 'B-28 at 2 yo',
+    alt: 'B-28, a 2-year-old Mudslide son and one of the young bucks CR Fallow is breeding to',
     focus: 'object-center',
-    points: ['Sired by Mudslide', '2 Years Old', 'Strong Palmation'],
-    note: "A young buck we're breeding now. We're excited to see what he produces.",
+    points: ['Young bucks in service now', 'Bred from our foundation lines', 'B-28: 2 years old, sired by Mudslide'],
+    note: "We're breeding to a group of exciting young bucks, and B-28 is one of them. We can't wait to see what they produce.",
   },
 ];
 
