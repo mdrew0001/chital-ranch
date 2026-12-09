@@ -4,6 +4,7 @@ import { ContactFormData } from '../types';
 import { submitContactForm, HONEYPOT_FIELD_NAME } from '../services/submissionsService';
 import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { EmailSuggestion, useEmailSuggestion } from './emailTypo';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -16,6 +17,7 @@ const Contact: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const emailHint = useEmailSuggestion(formData.email);
 
   // Other pages can open this form pre-filled (see contactIntent.ts).
   useEffect(() => {
@@ -111,7 +113,7 @@ const Contact: React.FC = () => {
             <h3 className="text-2xl font-serif font-bold text-white mb-2">Ready to Talk?</h3>
             <p className="text-slate-400 mb-6">Contact us anytime to discuss herd goals, availability, or breeding plans.</p>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                 <input 
                   type="text" 
                   placeholder="Name"
@@ -120,14 +122,22 @@ const Contact: React.FC = () => {
                   value={formData.name}
                   onChange={e => setFormData({...formData, name: e.target.value})}
                 />
-                <input 
-                  type="email" 
-                  placeholder="Email"
-                  required
-                  className="bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded focus:border-ranch-gold outline-none"
-                  value={formData.email}
-                  onChange={e => setFormData({...formData, email: e.target.value})}
-                />
+                <div>
+                  <input 
+                    type="email" 
+                    placeholder="Email"
+                    required
+                    className="w-full bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded focus:border-ranch-gold outline-none"
+                    value={formData.email}
+                    onChange={e => setFormData({...formData, email: e.target.value})}
+                    onBlur={emailHint.onBlur}
+                  />
+                  <EmailSuggestion
+                    tone="dark"
+                    suggestion={emailHint.suggestion}
+                    onAccept={email => setFormData({...formData, email})}
+                  />
+                </div>
               </div>
               <input 
                 type="tel" 

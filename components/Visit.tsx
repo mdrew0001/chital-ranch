@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { VisitFormData } from '../types';
 import { submitVisitForm, HONEYPOT_FIELD_NAME } from '../services/submissionsService';
 import { Calendar, Users, Clock, MapPin, CheckCircle } from 'lucide-react';
+import { EmailSuggestion, useEmailSuggestion } from './emailTypo';
 
 const Visit: React.FC = () => {
   const [formData, setFormData] = useState<VisitFormData>({
@@ -14,6 +15,7 @@ const Visit: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const emailHint = useEmailSuggestion(formData.email);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,6 +146,12 @@ const Visit: React.FC = () => {
                       className="w-full px-4 py-3 rounded border border-slate-300 focus:border-ranch-gold focus:ring-1 focus:ring-ranch-gold outline-none transition-all bg-slate-50"
                       value={formData.email}
                       onChange={e => setFormData({...formData, email: e.target.value})}
+                      onBlur={emailHint.onBlur}
+                    />
+                    <EmailSuggestion
+                      tone="light"
+                      suggestion={emailHint.suggestion}
+                      onAccept={email => setFormData({...formData, email})}
                     />
                   </div>
                   <div>
