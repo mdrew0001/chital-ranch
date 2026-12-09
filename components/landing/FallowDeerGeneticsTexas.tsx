@@ -6,7 +6,7 @@ const FallowDeerGeneticsTexas: React.FC = () => {
     <LandingPageTemplate
       title="Fallow Deer Genetics in Texas"
       subtitle="Proven bloodlines, consistent results"
-      heroImage="/images/buck-front.png"
+      heroImage="/images/new-buck.jpg"
       intro="Quality fallow deer genetics are the foundation of any successful breeding program. At CR Fallow, our genetics come from respected Texas bloodlines — including contributions from some of the state's top programs — and we use those strengths to build a herd that is consistent, balanced, and reliable."
       bulletPoints={[
         "Proven Texas bloodlines",
