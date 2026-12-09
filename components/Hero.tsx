@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Shield, Heart, Dna, ArrowRight } from 'lucide-react';
+import { ChevronRight, Shield, Heart, Dna, ArrowRight, Phone, MessageSquare } from 'lucide-react';
 import VideoCarousel from './VideoCarousel';
 import FeaturedBuckVideo from './FeaturedBuckVideo';
 
@@ -19,20 +19,42 @@ const Hero: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-ranch-navy/70 via-ranch-navy/40 to-ranch-navy/80"></div>
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 mt-16">
-          <h2 className="text-ranch-gold uppercase tracking-[0.3em] text-sm md:text-base font-bold mb-6 animate-fade-in-up">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 mt-10 md:mt-16">
+          <h2 className="text-ranch-gold uppercase tracking-[0.3em] text-sm md:text-base font-bold mb-4 md:mb-6 animate-fade-in-up">
             South Texas
           </h2>
-          <h1 className="text-5xl md:text-8xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-2xl">
+          <h1 className="text-5xl md:text-8xl font-serif font-bold text-white mb-4 md:mb-8 leading-tight drop-shadow-2xl">
             CR Fallow
           </h1>
-          <p className="text-xl md:text-3xl text-ranch-gold font-serif italic mb-8">
+          <p className="text-xl md:text-3xl text-ranch-gold font-serif italic mb-6 md:mb-8">
             Chocolate Fallow Deer
           </p>
           <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto font-light leading-relaxed drop-shadow-md">
             Dependable color, solid frames, and the kind of health and temperament that make them easy to work with.
             Built on proven Texas bloodlines.
           </p>
+          <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-sm sm:max-w-none mx-auto">
+            <Link
+              to="/sale"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-ranch-gold text-white font-bold uppercase tracking-wider hover:bg-amber-700 transition-colors rounded shadow-lg"
+            >
+              See Deer for Sale <ArrowRight size={18} />
+            </Link>
+            <div className="flex gap-3 sm:gap-4">
+              <a
+                href="tel:+12102757107"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-4 bg-white text-ranch-navy text-sm sm:text-base font-bold uppercase sm:tracking-wider hover:bg-slate-100 transition-colors rounded shadow-lg whitespace-nowrap"
+              >
+                <Phone size={18} /> Call (210) 275-7107
+              </a>
+              <a
+                href="sms:+12102757107"
+                className="md:hidden inline-flex items-center justify-center gap-2 px-4 py-4 bg-white/15 border border-white/70 text-white text-sm sm:text-base font-bold uppercase sm:tracking-wider hover:bg-white/25 transition-colors rounded shadow-lg whitespace-nowrap"
+              >
+                <MessageSquare size={18} /> Text us
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
