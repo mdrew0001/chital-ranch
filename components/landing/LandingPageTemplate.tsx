@@ -6,6 +6,8 @@ interface LandingPageProps {
   title: string;
   subtitle: string;
   heroImage: string;
+  /** Tailwind object-position class for the hero background, e.g. to keep antlers in frame. */
+  heroImagePosition?: string;
   intro: string;
   bulletPoints: string[];
   secondaryTitle: string;
@@ -19,6 +21,7 @@ const LandingPageTemplate: React.FC<LandingPageProps> = ({
   title,
   subtitle,
   heroImage,
+  heroImagePosition = 'object-center',
   intro,
   bulletPoints,
   secondaryTitle,
@@ -35,7 +38,7 @@ const LandingPageTemplate: React.FC<LandingPageProps> = ({
           <img
             src={heroImage}
             alt={title}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${heroImagePosition}`}
           />
         </div>
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

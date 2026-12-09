@@ -20,7 +20,7 @@ const ChocolateFallowDeerForSaleTexas: React.FC = () => {
       ]}
       secondaryTitle="Why Choose CR Fallow?"
       secondaryContent="Our herd is built from respected Texas bloodlines with consistent chocolate color, balanced frames, and reliable, steady temperaments. We focus on well-rounded genetic quality and use thoughtful outcrossing to continually strengthen the traits we value most. Whether you're building a breeding program or stocking a hunting ranch, our deer deliver consistent results generation after generation."
-      secondaryImage="/images/mudslide.jpg"
+      secondaryImage="/images/hd.jpg"
       calloutTitle="Quality You Can See in the Pasture"
       calloutText="We stand behind what we sell with honest representation and a commitment to helping buyers find the right fit for their goals."
     />
