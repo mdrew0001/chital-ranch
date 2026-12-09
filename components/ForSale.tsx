@@ -1,60 +1,7 @@
 import React, { useState } from 'react';
-import { Animal } from '../types';
 import { Filter, ArrowRight } from 'lucide-react';
 import { openContact, interestForAnimalType } from './contactIntent';
-
-const MOCK_ANIMALS: Animal[] = [
-  {
-    id: '1',
-    name: 'Breeder Bucks',
-    type: 'Buck',
-    age: 'Various',
-    price: 'Contact for Pricing',
-    description: 'Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.',
-    imageUrl: '/images/medslideclose.jpg', // Mudslide: for sale this season (Michael, 12/4)
-    status: 'Available'
-  },
-  {
-    id: '2',
-    name: 'Stocker Does',
-    type: 'Doe',
-    age: 'Various',
-    price: 'Contact for Pricing',
-    description: 'Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.',
-    imageUrl: '/images/does-pasture.jpg',
-    status: 'Available'
-  },
-  {
-    id: '3',
-    name: 'Young Bucks',
-    type: 'Buck',
-    age: 'Yearling',
-    price: 'Contact for Pricing',
-    description: 'Promising young bucks showing excellent frame and color development. Perfect for growing out in your program.',
-    imageUrl: '/images/two-deer.jpg',
-    status: 'Available'
-  },
-  {
-    id: '4',
-    name: 'Bred Does',
-    type: 'Doe',
-    age: 'Various',
-    price: 'Contact for Pricing',
-    description: 'Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.',
-    imageUrl: '/images/herd-grazing.jpg',
-    status: 'Available'
-  },
-  {
-    id: '5',
-    name: 'Semen Straws',
-    type: 'Semen',
-    age: 'Various Sires',
-    price: 'Contact for Pricing',
-    description: 'Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.',
-    imageUrl: '/images/buck-front.png',
-    status: 'Available'
-  }
-];
+import { FOR_SALE_LISTINGS } from '../services/forSaleListings';
 
 // Bloodlines named in the breeding-program message. A message, not an
 // inventory: name lines, not individual bucks (Red-4 isn't marketed), and
@@ -73,8 +20,8 @@ const ForSale: React.FC = () => {
   const [filter, setFilter] = useState<'All' | 'Buck' | 'Doe' | 'Fawn' | 'Semen'>('All');
 
   const filteredAnimals = filter === 'All'
-    ? MOCK_ANIMALS
-    : MOCK_ANIMALS.filter(a => a.type === filter);
+    ? FOR_SALE_LISTINGS
+    : FOR_SALE_LISTINGS.filter(a => a.type === filter);
 
   return (
     <div className="pt-20">
@@ -100,7 +47,7 @@ const ForSale: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-4 overflow-x-auto">
           <Filter size={20} className="text-ranch-gold flex-shrink-0" />
           <span className="font-bold text-ranch-navy mr-2">Filter:</span>
-          {FILTERS.filter((f) => f.type === 'All' || MOCK_ANIMALS.some((a) => a.type === f.type)).map(({ type, label }) => (
+          {FILTERS.filter((f) => f.type === 'All' || FOR_SALE_LISTINGS.some((a) => a.type === f.type)).map(({ type, label }) => (
             <button
               key={type}
               onClick={() => setFilter(type as any)}

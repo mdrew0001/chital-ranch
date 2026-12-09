@@ -61,6 +61,8 @@ index.tsx                    React entry point
 index.html                   HTML shell
 index.css                    Tailwind directives + base styles
 seo/pages.json               per-page titles, descriptions, share images
+data/for-sale-listings.json  For Sale listings, one row per listing (sheet-ready);
+                             services/forSaleListings.ts validates and loads them
 scripts/prerender-meta.mjs   post-build: per-page HTML, sitemap.xml, robots.txt
 components/contactIntent.ts  openContact(): scroll to + pre-fill footer form
 components/                  page + section components (Hero, Herd, ForSale,

@@ -1,0 +1,60 @@
+{
+  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. note: internal only, never shown on the site.",
+  "listings": [
+    {
+      "id": "1",
+      "name": "Breeder Bucks",
+      "type": "Buck",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.",
+      "imageUrl": "/images/medslideclose.jpg",
+      "status": "Available",
+      "note": "Mudslide: for sale this season (Michael, 12/4)"
+    },
+    {
+      "id": "2",
+      "name": "Stocker Does",
+      "type": "Doe",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.",
+      "imageUrl": "/images/does-pasture.jpg",
+      "status": "Available",
+      "note": ""
+    },
+    {
+      "id": "3",
+      "name": "Young Bucks",
+      "type": "Buck",
+      "age": "Yearling",
+      "price": "Contact for Pricing",
+      "description": "Promising young bucks showing excellent frame and color development. Perfect for growing out in your program.",
+      "imageUrl": "/images/two-deer.jpg",
+      "status": "Available",
+      "note": ""
+    },
+    {
+      "id": "4",
+      "name": "Bred Does",
+      "type": "Doe",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.",
+      "imageUrl": "/images/herd-grazing.jpg",
+      "status": "Available",
+      "note": ""
+    },
+    {
+      "id": "5",
+      "name": "Semen Straws",
+      "type": "Semen",
+      "age": "Various Sires",
+      "price": "Contact for Pricing",
+      "description": "Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.",
+      "imageUrl": "/images/buck-front.png",
+      "status": "Available",
+      "note": ""
+    }
+  ]
+}
