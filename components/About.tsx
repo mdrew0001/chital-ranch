@@ -60,9 +60,9 @@ const About: React.FC = () => {
             <div className="relative">
               <div className="absolute -inset-4 border-2 border-ranch-gold opacity-20 rounded-lg transform rotate-2"></div>
               <img
-                src="/images/mudslide2.jpeg"
+                src="/images/mudslide-natural.jpg"
                 alt="Chocolate Fallow Buck"
-                className="w-full rounded-lg shadow-xl relative z-10"
+                className="w-full aspect-[4/5] object-cover object-[50%_40%] rounded-lg shadow-xl relative z-10"
               />
             </div>
           </div>

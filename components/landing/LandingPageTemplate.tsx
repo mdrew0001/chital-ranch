@@ -13,6 +13,8 @@ interface LandingPageProps {
   secondaryTitle: string;
   secondaryContent: string;
   secondaryImage: string;
+  /** Crop classes for a tall side photo, e.g. "aspect-[4/5] object-cover object-[50%_40%]". */
+  secondaryImageClassName?: string;
   calloutTitle: string;
   calloutText: string;
 }
@@ -27,6 +29,7 @@ const LandingPageTemplate: React.FC<LandingPageProps> = ({
   secondaryTitle,
   secondaryContent,
   secondaryImage,
+  secondaryImageClassName = '',
   calloutTitle,
   calloutText,
 }) => {
@@ -104,7 +107,7 @@ const LandingPageTemplate: React.FC<LandingPageProps> = ({
               <img
                 src={secondaryImage}
                 alt={secondaryTitle}
-                className="rounded-xl shadow-2xl w-full"
+                className={`rounded-xl shadow-2xl w-full ${secondaryImageClassName}`}
               />
             </div>
           </div>

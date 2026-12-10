@@ -27,11 +27,11 @@ const ForSale: React.FC = () => {
     <div className="pt-20">
       {/* Header */}
       <div className="relative py-24 bg-ranch-navy">
-        <div className="absolute inset-0 opacity-40">
+        <div className="absolute inset-0 opacity-40 overflow-hidden">
            <img
             src="/images/hd.jpg"
             alt="HD at 4 years old, chocolate fallow breeder buck at CR Fallow"
-            className="w-full h-full object-cover object-[50%_14%]"
+            className="w-full h-full object-cover object-[50%_14%] max-md:scale-[1.6] max-md:origin-[40%_5%]"
           />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

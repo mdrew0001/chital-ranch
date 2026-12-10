@@ -21,7 +21,8 @@ const ChocolateFallowBucksForSale: React.FC = () => {
       ]}
       secondaryTitle="Bucks That Produce Results"
       secondaryContent="Our breeder bucks are known for passing on exceptional palm width and consistent chocolate coloring. We select for large-framed animals that can withstand the South Texas heat and produce robust offspring that perform well on any ranch. Each buck represents our commitment to well-rounded genetic quality."
-      secondaryImage="/images/mudslide2.jpeg"
+      secondaryImage="/images/mudslide-natural.jpg"
+      secondaryImageClassName="aspect-[4/5] object-cover object-[50%_40%]"
       calloutTitle="Live Cover from Proven Breeder Bucks"
       calloutText="Contact us to discuss availability, breeding plans, or to schedule a visit to see our bucks in person."
     />
