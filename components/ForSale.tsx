@@ -66,9 +66,6 @@ const ForSale: React.FC = () => {
       {/* Listings */}
       <section className="py-16 bg-slate-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-ranch-navy text-lg font-semibold mb-10">
-            Everything in our herd is available at the right price. Ask about any animal.
-          </p>
           {filteredAnimals.length === 0 ? (
             <div className="text-center py-20">
               <p className="text-xl text-slate-500">No animals currently available in this category.</p>
