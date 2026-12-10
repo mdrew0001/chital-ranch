@@ -66,6 +66,9 @@ const ForSale: React.FC = () => {
       {/* Listings */}
       <section className="py-16 bg-slate-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-ranch-navy text-lg font-semibold mb-10">
+            Everything in our herd is available at the right price. Ask about any animal.
+          </p>
           {filteredAnimals.length === 0 ? (
             <div className="text-center py-20">
               <p className="text-xl text-slate-500">No animals currently available in this category.</p>
@@ -82,6 +85,11 @@ const ForSale: React.FC = () => {
                       className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                       style={animal.imageFocus ? { objectPosition: animal.imageFocus } : undefined}
                     />
+                    {animal.imageCaption && (
+                      <span className="absolute top-4 left-4 bg-black/60 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">
+                        {animal.imageCaption}
+                      </span>
+                    )}
                     {/* Red is for Sold only; "Inquire" (seasonal, ask first) is neutral. */}
                     <div className={`absolute top-4 right-4 px-3 py-1 rounded shadow-md text-xs font-bold uppercase tracking-wide ${
                       animal.status === 'Available' ? 'bg-green-600 text-white' :

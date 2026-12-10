@@ -1,5 +1,5 @@
 {
-  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. imageFocus (optional): which part of the photo to keep when the card crops it, as a CSS object-position such as \"50% 15%\" (across, down); blank means centered. note: internal only, never shown on the site.",
+  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. imageFocus (optional): which part of the photo to keep when the card crops it, as a CSS object-position such as \"50% 15%\" (across, down); blank means centered. imageCaption (optional): a short label shown on the photo, e.g. \"Sire: HD\". note: internal only, never shown on the site.",
   "listings": [
     {
       "id": "1",
@@ -10,6 +10,7 @@
       "description": "Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.",
       "imageUrl": "/images/mudslide2.jpeg",
       "imageFocus": "50% 15%",
+      "imageCaption": "",
       "status": "Available",
       "note": "Mudslide: for sale this season (Michael, 12/4)"
     },
@@ -22,6 +23,7 @@
       "description": "Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.",
       "imageUrl": "/images/does-pasture.jpg",
       "imageFocus": "",
+      "imageCaption": "",
       "status": "Available",
       "note": ""
     },
@@ -34,20 +36,61 @@
       "description": "Promising young bucks showing excellent frame and color development. Perfect for growing out in your program.",
       "imageUrl": "/images/two-deer.jpg",
       "imageFocus": "",
+      "imageCaption": "",
       "status": "Available",
       "note": ""
     },
     {
       "id": "4",
-      "name": "Bred Does",
+      "name": "Does Bred to HD",
       "type": "Doe",
       "age": "Various",
       "price": "Contact for Pricing",
-      "description": "Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.",
-      "imageUrl": "/images/herd-grazing.jpg",
-      "imageFocus": "",
+      "description": "Sire: HD (Big Wig over Heath). Does exposed to HD (Hippity Dippity), our biggest breeder buck.",
+      "imageUrl": "/images/hd.jpg",
+      "imageFocus": "50% 4%",
+      "imageCaption": "Sire: HD",
       "status": "Available",
-      "note": ""
+      "note": "Sire photo, not the does. Sire groups per Michael 12/10."
+    },
+    {
+      "id": "6",
+      "name": "Does Bred to Bomber",
+      "type": "Doe",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Sire: Bomber (American Made over Midnight). Does exposed to Bomber, our herd sire.",
+      "imageUrl": "/images/new-buck.jpg",
+      "imageFocus": "60% 40%",
+      "imageCaption": "Sire: Bomber",
+      "status": "Available",
+      "note": "Sire photo, not the does."
+    },
+    {
+      "id": "7",
+      "name": "Does Bred to Mudslide",
+      "type": "Doe",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Sire: Mudslide (Avalanche son). Does exposed to Mudslide, a foundation buck in our program.",
+      "imageUrl": "/images/mudslide2.jpeg",
+      "imageFocus": "50% 15%",
+      "imageCaption": "Sire: Mudslide",
+      "status": "Available",
+      "note": "Sire photo, not the does."
+    },
+    {
+      "id": "8",
+      "name": "Does Bred to Mudslide Sons",
+      "type": "Doe",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Sire: Mudslide sons, such as B-28. Does exposed to young bucks out of Mudslide.",
+      "imageUrl": "/images/b-28.jpg",
+      "imageFocus": "50% 25%",
+      "imageCaption": "Pictured: B-28",
+      "status": "Available",
+      "note": "Sire photo (B-28), not the does. Michael may rename this group."
     },
     {
       "id": "5",
@@ -58,6 +101,7 @@
       "description": "Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.",
       "imageUrl": "/images/buck-front.png",
       "imageFocus": "",
+      "imageCaption": "",
       "status": "Available",
       "note": ""
     }

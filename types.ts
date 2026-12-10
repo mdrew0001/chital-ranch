@@ -8,6 +8,8 @@ export interface Animal {
   imageUrl: string;
   /** CSS object-position for the cropped card photo, e.g. "50% 15%". */
   imageFocus?: string;
+  /** Short label shown on the photo, e.g. "Sire: HD". */
+  imageCaption?: string;
   status: 'Available' | 'Sold' | 'Pending' | 'Inquire';
 }
 
