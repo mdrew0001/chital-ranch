@@ -29,14 +29,14 @@ const ForSale: React.FC = () => {
       <div className="relative py-24 bg-ranch-navy">
         <div className="absolute inset-0 opacity-40">
            <img
-            src="/images/herd-mixed.jpg"
-            alt="Deer in field"
-            className="w-full h-full object-cover"
+            src="/images/hd.jpg"
+            alt="HD at 4 years old, chocolate fallow breeder buck at CR Fallow"
+            className="w-full h-full object-cover object-[50%_14%]"
           />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4">Available Stock</h1>
-          <p className="text-slate-200 max-w-2xl mx-auto text-lg">
+          <h1 className="text-4xl md:text-5xl font-serif font-bold text-white mb-4 drop-shadow-lg">Available Stock</h1>
+          <p className="text-slate-100 max-w-2xl mx-auto text-lg drop-shadow-md">
             Quality chocolate fallow deer from proven Texas bloodlines. Whether you're starting a new program or adding to an existing herd, we have animals that deliver consistent results.
           </p>
         </div>
@@ -80,6 +80,7 @@ const ForSale: React.FC = () => {
                       src={animal.imageUrl} 
                       alt={animal.name} 
                       className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                      style={animal.imageFocus ? { objectPosition: animal.imageFocus } : undefined}
                     />
                     {/* Red is for Sold only; "Inquire" (seasonal, ask first) is neutral. */}
                     <div className={`absolute top-4 right-4 px-3 py-1 rounded shadow-md text-xs font-bold uppercase tracking-wide ${
@@ -127,32 +128,42 @@ const ForSale: React.FC = () => {
 
       {/* Breeding program */}
       <section className="py-20 bg-ranch-navy">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-ranch-gold uppercase tracking-widest text-sm font-bold">Our Breeding Program</span>
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mt-2 mb-6">Deep Genetics, Real Options</h2>
-          <p className="text-slate-300 text-lg leading-relaxed mb-6">
-            Our herd carries genetics from some of the most respected bloodlines in chocolate fallow, and we pair them with purpose every season. That gives buyers real choices, whether you're adding bred does, a young buck or semen to your program.
-          </p>
-          <ul className="flex flex-wrap justify-center gap-2 mb-6" aria-label="Bloodlines in our herd">
-            {BLOODLINES.map((line) => (
-              <li key={line} className="px-4 py-1.5 rounded-full border border-ranch-gold/60 text-ranch-gold text-sm font-bold">{line}</li>
-            ))}
-            <li className="px-4 py-1.5 text-slate-400 text-sm italic">and more</li>
-          </ul>
-          <p className="text-slate-300 leading-relaxed mb-8">
-            Tell us what you're building, and we'll walk you through the pairings we have.
-          </p>
-          <button
-            type="button"
-            onClick={() =>
-              openContact({
-                message: "I'd like to talk about your genetics and which pairings you have available.",
-              })
-            }
-            className="inline-flex items-center gap-2 bg-ranch-gold text-white px-8 py-3 rounded font-bold uppercase tracking-wider hover:bg-amber-600 transition-colors text-sm"
-          >
-            Ask About Our Genetics <ArrowRight size={16} />
-          </button>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="relative max-w-md mx-auto w-full">
+            <img
+              src="/images/hd.jpg"
+              alt="HD at 4 years old, chocolate fallow breeder buck at CR Fallow"
+              className="rounded-lg shadow-2xl w-full aspect-[4/5] object-cover object-top"
+            />
+            <span className="absolute top-4 left-4 bg-black/60 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">HD at 4 yo</span>
+          </div>
+          <div className="text-center lg:text-left">
+            <span className="text-ranch-gold uppercase tracking-widest text-sm font-bold">Our Breeding Program</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mt-2 mb-6">Deep Genetics, Real Options</h2>
+            <p className="text-slate-300 text-lg leading-relaxed mb-6">
+              Our herd carries genetics from some of the most respected bloodlines in chocolate fallow, and we pair them with purpose every season. That gives buyers real choices, whether you're adding bred does, a young buck or semen to your program.
+            </p>
+            <ul className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6" aria-label="Bloodlines in our herd">
+              {BLOODLINES.map((line) => (
+                <li key={line} className="px-4 py-1.5 rounded-full border border-ranch-gold/60 text-ranch-gold text-sm font-bold">{line}</li>
+              ))}
+              <li className="px-4 py-1.5 text-slate-400 text-sm italic">and more</li>
+            </ul>
+            <p className="text-slate-300 leading-relaxed mb-8">
+              Tell us what you're building, and we'll walk you through the pairings we have.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                openContact({
+                  message: "I'd like to talk about your genetics and which pairings you have available.",
+                })
+              }
+              className="inline-flex items-center gap-2 bg-ranch-gold text-white px-8 py-3 rounded font-bold uppercase tracking-wider hover:bg-amber-600 transition-colors text-sm"
+            >
+              Ask About Our Genetics <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
       </section>
 

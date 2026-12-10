@@ -30,6 +30,7 @@ export function parseListings(rows: unknown[]): Animal[] {
       price: text('price') || undefined,
       description: text('description'),
       imageUrl: text('imageUrl'),
+      imageFocus: text('imageFocus') || undefined,
       status,
     });
   }

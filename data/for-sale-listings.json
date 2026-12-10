@@ -1,5 +1,5 @@
 {
-  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. note: internal only, never shown on the site.",
+  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. imageFocus (optional): which part of the photo to keep when the card crops it, as a CSS object-position such as \"50% 15%\" (across, down); blank means centered. note: internal only, never shown on the site.",
   "listings": [
     {
       "id": "1",
@@ -8,7 +8,8 @@
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.",
-      "imageUrl": "/images/medslideclose.jpg",
+      "imageUrl": "/images/mudslide2.jpeg",
+      "imageFocus": "50% 15%",
       "status": "Available",
       "note": "Mudslide: for sale this season (Michael, 12/4)"
     },
@@ -20,6 +21,7 @@
       "price": "Contact for Pricing",
       "description": "Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.",
       "imageUrl": "/images/does-pasture.jpg",
+      "imageFocus": "",
       "status": "Available",
       "note": ""
     },
@@ -31,6 +33,7 @@
       "price": "Contact for Pricing",
       "description": "Promising young bucks showing excellent frame and color development. Perfect for growing out in your program.",
       "imageUrl": "/images/two-deer.jpg",
+      "imageFocus": "",
       "status": "Available",
       "note": ""
     },
@@ -42,6 +45,7 @@
       "price": "Contact for Pricing",
       "description": "Does exposed to our herd sire and breeder bucks. Get a head start on your breeding program with proven genetics.",
       "imageUrl": "/images/herd-grazing.jpg",
+      "imageFocus": "",
       "status": "Available",
       "note": ""
     },
@@ -53,6 +57,7 @@
       "price": "Contact for Pricing",
       "description": "Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.",
       "imageUrl": "/images/buck-front.png",
+      "imageFocus": "",
       "status": "Available",
       "note": ""
     }
