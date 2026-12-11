@@ -51,7 +51,7 @@ const CategoryTabs: React.FC = () => (
 
 const ListingCard: React.FC<{ animal: Animal; interest: string }> = ({ animal, interest }) => (
   <div className="bg-white rounded-xl overflow-hidden shadow-md border border-slate-100 flex flex-row md:flex-col">
-    <div className="relative w-36 sm:w-48 md:w-full md:h-60 flex-shrink-0 overflow-hidden">
+    <div className="relative w-36 sm:w-48 md:w-full min-h-[9rem] md:h-60 flex-shrink-0 overflow-hidden">
       <img
         src={animal.imageUrl}
         alt={animal.name}
@@ -182,7 +182,7 @@ const ForSale: React.FC = () => {
                 to={c.path}
                 className="group bg-white rounded-xl overflow-hidden shadow-md border border-slate-100 hover:shadow-xl transition-shadow flex flex-row sm:flex-col"
               >
-                <div className="w-32 sm:w-full sm:h-48 flex-shrink-0 overflow-hidden">
+                <div className="w-32 sm:w-full min-h-[7rem] sm:h-48 flex-shrink-0 overflow-hidden">
                   <img
                     src={c.image}
                     alt={c.label}

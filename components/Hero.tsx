@@ -73,7 +73,7 @@ const Hero: React.FC = () => {
                 to={`/breeders#${buck.slug}`}
                 className={`group bg-slate-50 rounded-xl overflow-hidden shadow-md border ${i === 0 ? 'border-ranch-gold border-2' : 'border-slate-200'} flex flex-row sm:flex-col hover:shadow-xl transition-shadow`}
               >
-                <div className="relative w-36 sm:w-full sm:aspect-[4/3] flex-shrink-0 overflow-hidden">
+                <div className="relative w-36 min-h-[7rem] sm:w-full sm:aspect-[4/3] flex-shrink-0 overflow-hidden">
                   <img
                     src={buck.image}
                     alt={buck.alt}
