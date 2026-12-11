@@ -73,7 +73,7 @@ const sitemap = [
   ...pages.map(
     (p) =>
       `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod><priority>${
-        p.path === '/' ? '1.0' : ['/sale', '/herd', '/visit', '/about'].includes(p.path) ? '0.8' : '0.6'
+        p.path === '/' ? '1.0' : ['/sale', '/breeders', '/visit', '/about'].includes(p.path) ? '0.8' : '0.6'
       }</priority></url>`,
   ),
   '</urlset>',

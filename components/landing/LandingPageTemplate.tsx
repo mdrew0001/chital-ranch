@@ -97,7 +97,7 @@ const LandingPageTemplate: React.FC<LandingPageProps> = ({
                 {secondaryContent}
               </p>
               <Link
-                to="/herd"
+                to="/breeders"
                 className="group inline-flex items-center gap-2 text-ranch-navy font-bold uppercase tracking-wide border-b-2 border-ranch-gold pb-1 hover:text-ranch-gold transition-colors"
               >
                 Explore Our Genetics <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18} />

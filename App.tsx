@@ -1,10 +1,11 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
-import Herd from './components/Herd';
-import ForSale from './components/ForSale';
+import Breeders from './components/Breeders';
+import ForSale, { SaleCategoryPage } from './components/ForSale';
+import { saleCategoryById } from './services/saleCategories';
 import Visit from './components/Visit';
 import Contact from './components/Contact';
 import RanchAI from './components/RanchAI';
@@ -33,13 +34,29 @@ import {
 } from './components/landing';
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   React.useEffect(() => {
+    if (hash) {
+      // Let the page render, then bring the named section (e.g. a buck) into view.
+      const id = decodeURIComponent(hash.slice(1));
+      const t = window.setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90 });
+      }, 50);
+      return () => window.clearTimeout(t);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
+};
+
+// /sale/breeder-bucks, /sale/bred-does, ...; anything unknown goes to /sale.
+const SaleCategoryRoute = () => {
+  const { category } = useParams();
+  const c = saleCategoryById(category ?? '');
+  return c ? <SaleCategoryPage key={c.id} category={c} /> : <Navigate to="/sale" replace />;
 };
 
 const App: React.FC = () => {
@@ -53,8 +70,11 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Hero />} />
             <Route path="/about" element={<About />} />
-            <Route path="/herd" element={<Herd />} />
+            <Route path="/breeders" element={<Breeders />} />
+            {/* The Herd became Our Breeders; keep old links working. */}
+            <Route path="/herd" element={<Navigate to="/breeders" replace />} />
             <Route path="/sale" element={<ForSale />} />
+            <Route path="/sale/:category" element={<SaleCategoryRoute />} />
             <Route path="/visit" element={<Visit />} />
             <Route path="/contact" element={<ContactPage />} />
 

@@ -12,16 +12,46 @@
     "image": "/images/deer-grazing.jpg"
   },
   {
-    "path": "/herd",
-    "title": "The Herd | Chocolate Fallow Deer at CR Fallow",
-    "description": "See the CR Fallow herd: chocolate fallow breeder bucks and does with consistent color, wide palmation and balanced frames, raised in South Texas.",
-    "image": "/images/herd-grazing.jpg"
+    "path": "/breeders",
+    "title": "Our Breeders | Chocolate Fallow Breeder Bucks at CR Fallow",
+    "description": "Meet CR Fallow's chocolate fallow breeder bucks, HD, Bomber, Mudslide and B-28, with their pedigrees, plus genetics out of Grim. South Texas.",
+    "image": "/images/hd.jpg"
   },
   {
     "path": "/sale",
-    "title": "Fallow Deer for Sale | Breeder Bucks, Does & Semen | CR Fallow",
-    "description": "Chocolate fallow deer for sale from CR Fallow in South Texas: breeder bucks, stocker and live cover does, yearlings and semen. Ask about current availability.",
+    "title": "Deer For Sale | Breeder Bucks, Bred Does & Semen | CR Fallow",
+    "description": "Chocolate fallow deer for sale from CR Fallow in South Texas: breeder bucks, shooter bucks, bred does, open does and semen straws. Contact for pricing.",
     "image": "/images/hd.jpg"
+  },
+  {
+    "path": "/sale/breeder-bucks",
+    "title": "Breeder Bucks for Sale | Chocolate Fallow | CR Fallow",
+    "description": "Chocolate fallow breeder bucks for sale from CR Fallow in Floresville, Texas, with sire and pedigree named. Contact for pricing and availability.",
+    "image": "/images/mudslide-natural.jpg"
+  },
+  {
+    "path": "/sale/shooter-bucks",
+    "title": "Shooter Bucks for Sale | Fallow Tag Bucks | CR Fallow",
+    "description": "Fallow shooter bucks for hunting ranches from CR Fallow in South Texas: 3-year-old tag bucks. Contact us for current availability.",
+    "image": "/images/bucks-water.jpg"
+  },
+  {
+    "path": "/sale/bred-does",
+    "title": "Bred Does for Sale | Chocolate Fallow | CR Fallow",
+    "description": "Chocolate fallow does bred to CR Fallow breeder bucks, including HD, Bomber and Mudslide. Each listing names the buck. Contact for pricing.",
+    "image": "/images/does-pasture.jpg"
+  },
+  {
+    "path": "/sale/open-does",
+    "title": "Open Does for Sale | Chocolate Fallow | CR Fallow",
+    "description": "Open chocolate fallow does from CR Fallow in South Texas, with pedigrees. Contact us for current availability and pricing.",
+    "image": "/images/deer-grazing.jpg"
+  },
+  {
+    "path": "/sale/semen",
+    "title": "Fallow Semen Straws for Sale | CR Fallow",
+    "description": "Frozen chocolate fallow semen straws from CR Fallow: add proven Texas genetics without moving live animals. Contact for availability.",
+    "image": "/images/buck-front.png"
   },
   {
     "path": "/visit",

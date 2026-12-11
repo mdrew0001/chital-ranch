@@ -2,6 +2,8 @@ export interface Animal {
   id: string;
   name: string;
   type: 'Buck' | 'Doe' | 'Fawn' | 'Semen';
+  /** Which Deer For Sale page shows it (services/saleCategories.ts). */
+  category: 'breeder-bucks' | 'shooter-bucks' | 'bred-does' | 'open-does' | 'semen';
   age: string;
   price?: string;
   description: string;

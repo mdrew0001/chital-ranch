@@ -154,6 +154,7 @@ const Contact: React.FC = () => {
               >
                 <option>General Inquiry</option>
                 <option>Buying Breeder Bucks</option>
+                <option>Buying Shooter Bucks</option>
                 <option>Buying Does</option>
                 <option>Semen Sales</option>
               </select>

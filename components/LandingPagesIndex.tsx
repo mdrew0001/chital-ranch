@@ -135,8 +135,8 @@ const LandingPagesIndex: React.FC = () => {
             <Link to="/about" className="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow border border-slate-100">
               <span className="font-bold text-ranch-navy">About</span>
             </Link>
-            <Link to="/herd" className="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow border border-slate-100">
-              <span className="font-bold text-ranch-navy">The Herd</span>
+            <Link to="/breeders" className="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow border border-slate-100">
+              <span className="font-bold text-ranch-navy">Our Breeders</span>
             </Link>
             <Link to="/sale" className="bg-white rounded-lg p-4 text-center hover:shadow-md transition-shadow border border-slate-100">
               <span className="font-bold text-ranch-navy">For Sale</span>

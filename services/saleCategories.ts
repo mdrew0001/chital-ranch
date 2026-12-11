@@ -1,0 +1,69 @@
+// The Deer For Sale pages, in menu order. Each listing in
+// data/for-sale-listings.json names its page in `category`. A page with no
+// listings still shows, with a "contact us for current availability" note,
+// rather than invented animals.
+
+export type SaleCategoryId = 'breeder-bucks' | 'shooter-bucks' | 'bred-does' | 'open-does' | 'semen';
+
+export interface SaleCategory {
+  id: SaleCategoryId;
+  label: string;
+  path: string;
+  blurb: string;
+  image: string;
+  imageFocus?: string;
+  interest: string;
+  emptyText: string;
+}
+
+export const SALE_CATEGORIES: SaleCategory[] = [
+  {
+    id: 'breeder-bucks',
+    label: 'Breeder Bucks',
+    path: '/sale/breeder-bucks',
+    blurb: 'Bucks to build your breeding program on, with the sire and pedigree named.',
+    image: '/images/mudslide-natural.jpg',
+    imageFocus: '50% 25%',
+    interest: 'Buying Breeder Bucks',
+    emptyText: 'Breeder bucks change through the season. Contact us for current availability.',
+  },
+  {
+    id: 'shooter-bucks',
+    label: 'Shooter Bucks',
+    path: '/sale/shooter-bucks',
+    blurb: 'Tag bucks for hunting ranches: 3-year-olds ready to go.',
+    image: '/images/bucks-water.jpg',
+    interest: 'Buying Shooter Bucks',
+    emptyText: 'Shooter bucks are spoken for as they come ready. Contact us for current availability.',
+  },
+  {
+    id: 'bred-does',
+    label: 'Bred Does',
+    path: '/sale/bred-does',
+    blurb: 'Does bred to our breeder bucks. Each listing names the buck she is bred to.',
+    image: '/images/does-pasture.jpg',
+    interest: 'Buying Does',
+    emptyText: 'Contact us for current availability of bred does.',
+  },
+  {
+    id: 'open-does',
+    label: 'Open Does',
+    path: '/sale/open-does',
+    blurb: 'Does ready for your own program, with their pedigrees.',
+    image: '/images/deer-grazing.jpg',
+    interest: 'Buying Does',
+    emptyText: 'Contact us for current availability of open does.',
+  },
+  {
+    id: 'semen',
+    label: 'Semen Straws',
+    path: '/sale/semen',
+    blurb: 'Frozen straws: add our genetics without moving live animals.',
+    image: '/images/buck-front.png',
+    interest: 'Semen Sales',
+    emptyText: 'Contact us for current availability of semen straws.',
+  },
+];
+
+export const saleCategoryById = (id: string): SaleCategory | undefined =>
+  SALE_CATEGORIES.find((c) => c.id === id);

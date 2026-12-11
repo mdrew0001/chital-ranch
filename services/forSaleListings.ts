@@ -8,7 +8,8 @@ import data from '../data/for-sale-listings.json';
 
 const TYPES: Animal['type'][] = ['Buck', 'Doe', 'Fawn', 'Semen'];
 const STATUSES: Animal['status'][] = ['Available', 'Sold', 'Pending', 'Inquire'];
-const REQUIRED = ['id', 'name', 'type', 'age', 'description', 'imageUrl', 'status'] as const;
+const CATEGORIES: Animal['category'][] = ['breeder-bucks', 'shooter-bucks', 'bred-does', 'open-does', 'semen'];
+const REQUIRED = ['id', 'name', 'type', 'category', 'age', 'description', 'imageUrl', 'status'] as const;
 
 export function parseListings(rows: unknown[]): Animal[] {
   const listings: Animal[] = [];
@@ -18,7 +19,8 @@ export function parseListings(rows: unknown[]): Animal[] {
     const missing = REQUIRED.filter((key) => !text(key));
     const type = text('type') as Animal['type'];
     const status = text('status') as Animal['status'];
-    if (missing.length || !TYPES.includes(type) || !STATUSES.includes(status)) {
+    const category = text('category') as Animal['category'];
+    if (missing.length || !TYPES.includes(type) || !STATUSES.includes(status) || !CATEGORIES.includes(category)) {
       console.warn('Skipping For Sale listing that does not fit', { row, missing });
       continue;
     }
@@ -26,6 +28,7 @@ export function parseListings(rows: unknown[]): Animal[] {
       id: text('id'),
       name: text('name'),
       type,
+      category,
       age: text('age'),
       price: text('price') || undefined,
       description: text('description'),

@@ -1,10 +1,11 @@
 {
-  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. imageFocus (optional): which part of the photo to keep when the card crops it, as a CSS object-position such as \"50% 15%\" (across, down); blank means centered. imageCaption (optional): a short label shown on the photo, e.g. \"Sire: HD\". note: internal only, never shown on the site.",
+  "_about": "For Sale listings shown on /sale, in display order. One object per listing, one key per column, so a future inventory sheet can export straight to this shape. type: Buck, Doe, Fawn or Semen. category: which Deer For Sale page shows it: breeder-bucks, shooter-bucks, bred-does, open-does or semen (see services/saleCategories.ts). status: Available, Pending, Sold or Inquire. imageUrl: a path under public/. imageFocus (optional): which part of the photo to keep when the card crops it, as a CSS object-position such as \"50% 15%\" (across, down); blank means centered. imageCaption (optional): a short label shown on the photo, e.g. \"Sire: HD\". note: internal only, never shown on the site.",
   "listings": [
     {
       "id": "1",
       "name": "Breeder Bucks",
       "type": "Buck",
+      "category": "breeder-bucks",
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Quality chocolate fallow bucks with proven genetics. Wide palmation, solid frames, and dependable color. Built for South Texas conditions.",
@@ -15,22 +16,10 @@
       "note": "Mudslide: for sale this season (Michael, 12/4)"
     },
     {
-      "id": "2",
-      "name": "Stocker Does",
-      "type": "Doe",
-      "age": "Various",
-      "price": "Contact for Pricing",
-      "description": "Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.",
-      "imageUrl": "/images/does-pasture.jpg",
-      "imageFocus": "",
-      "imageCaption": "",
-      "status": "Available",
-      "note": ""
-    },
-    {
       "id": "3",
       "name": "Young Bucks",
       "type": "Buck",
+      "category": "breeder-bucks",
       "age": "Yearling",
       "price": "Contact for Pricing",
       "description": "Promising young bucks showing excellent frame and color development. Perfect for growing out in your program.",
@@ -44,6 +33,7 @@
       "id": "4",
       "name": "Does Bred to HD",
       "type": "Doe",
+      "category": "bred-does",
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Sire: HD (Big Wig over Heath). Does exposed to HD (Hippity Dippity), our biggest breeder buck.",
@@ -57,6 +47,7 @@
       "id": "6",
       "name": "Does Bred to Bomber",
       "type": "Doe",
+      "category": "bred-does",
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Sire: Bomber (American Made over Midnight). Does exposed to Bomber, our herd sire.",
@@ -70,6 +61,7 @@
       "id": "7",
       "name": "Does Bred to Mudslide",
       "type": "Doe",
+      "category": "bred-does",
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Sire: Mudslide (Avalanche son). Does exposed to Mudslide, a foundation buck in our program.",
@@ -83,6 +75,7 @@
       "id": "8",
       "name": "Does Bred to Mudslide-Sired Bucks",
       "type": "Doe",
+      "category": "bred-does",
       "age": "Various",
       "price": "Contact for Pricing",
       "description": "Sires: young bucks out of Mudslide (Avalanche line), such as B-28. Does exposed to young bucks out of Mudslide.",
@@ -93,9 +86,24 @@
       "note": "Sire photo (B-28), not the does. Name chosen by Michael 12/10."
     },
     {
+      "id": "2",
+      "name": "Stocker Does",
+      "type": "Doe",
+      "category": "open-does",
+      "age": "Various",
+      "price": "Contact for Pricing",
+      "description": "Chocolate does with quality bloodlines from our breeding program. Proven maternal genetics and consistent chocolate coloring.",
+      "imageUrl": "/images/does-pasture.jpg",
+      "imageFocus": "",
+      "imageCaption": "",
+      "status": "Available",
+      "note": ""
+    },
+    {
       "id": "5",
       "name": "Semen Straws",
       "type": "Semen",
+      "category": "semen",
       "age": "Various Sires",
       "price": "Contact for Pricing",
       "description": "Frozen semen straws from proven bucks and bloodlines in our program. Add our genetics to your herd without transporting live animals.",
