@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, Dna } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { BREEDERS, Breeder } from './breeders';
 import { openContact } from './contactIntent';
 
@@ -116,7 +116,7 @@ const Breeders: React.FC = () => {
       <div className="bg-ranch-navy py-10 md:py-14 text-center px-4">
         <h1 className="text-4xl md:text-5xl font-serif font-bold text-white">Our Breeders</h1>
         <p className="text-slate-300 mt-3 max-w-2xl mx-auto">
-          The breeder bucks behind every CR Fallow deer, with the pedigrees that back them.
+          Our current breeder bucks, each with his pedigree. Our herd also carries genetics from many other respected lines.
         </p>
       </div>
 
@@ -125,40 +125,6 @@ const Breeders: React.FC = () => {
           {BREEDERS.map((buck, i) => (
             <BreederCard key={buck.slug} buck={buck} rank={i} />
           ))}
-
-          {/* Grim genetics: sell the line, not the buck. Red 4 isn't for sale
-              and has no photo here on purpose. No size claims for Grim
-              unless Michael confirms a source. */}
-          <article id="grim" className="bg-ranch-navy text-white rounded-xl p-6 md:p-10 shadow-lg">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="bg-ranch-gold/20 w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0">
-                <Dna className="text-ranch-gold" size={26} />
-              </div>
-              <div>
-                <span className="text-ranch-gold uppercase tracking-widest text-xs font-bold">Genetics</span>
-                <h2 className="text-2xl md:text-3xl font-serif font-bold leading-tight">Out of Grim</h2>
-              </div>
-            </div>
-            <p className="text-slate-300 text-lg leading-relaxed">
-              Grim is one of the most respected sire lines in chocolate fallow. Red 4, a Grim son, is in our breeding
-              lineup, so every fawn he sires carries Grim one generation back.
-            </p>
-            <p className="text-slate-300 text-lg leading-relaxed mt-4">
-              We're not selling Red 4. We're offering his genetics.
-            </p>
-            <button
-              type="button"
-              onClick={() =>
-                openContact({
-                  interest: 'Buying Does',
-                  message: "I'm interested in your Grim genetics. What do you have available?",
-                })
-              }
-              className="mt-6 inline-flex items-center gap-2 bg-ranch-gold text-white px-6 py-3 rounded font-bold uppercase tracking-wider hover:bg-amber-700 transition-colors text-sm"
-            >
-              Ask about Grim genetics <ArrowRight size={16} />
-            </button>
-          </article>
 
           <div className="text-center pt-2">
             <Link

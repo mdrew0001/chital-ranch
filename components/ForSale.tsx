@@ -5,6 +5,7 @@ import { openContact } from './contactIntent';
 import { FOR_SALE_LISTINGS } from '../services/forSaleListings';
 import { SALE_CATEGORIES, SaleCategory } from '../services/saleCategories';
 import { Animal } from '../types';
+import { BREEDERS } from './breeders';
 
 // Deer For Sale. /sale is a short hub: one tile per category, bucks first.
 // Each category has its own page (/sale/breeder-bucks, ...), so nobody has to
@@ -94,6 +95,62 @@ const ListingCard: React.FC<{ animal: Animal; interest: string }> = ({ animal, i
   </div>
 );
 
+/** Breeder Bucks page: the featured-bucks layout, one card per buck. */
+const FeaturedBucks: React.FC<{ interest: string }> = ({ interest }) => (
+  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+    {BREEDERS.map((buck) => (
+      <div key={buck.slug} className="bg-ranch-navy text-white rounded-xl overflow-hidden shadow-xl flex flex-col">
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img src={buck.image} alt={buck.alt} loading="lazy" className={`w-full h-full object-cover ${buck.focus}`} />
+          {buck.caption && (
+            <span className="absolute bottom-3 left-3 bg-black/60 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded">{buck.caption}</span>
+          )}
+        </div>
+        <div className="p-6 flex-1 flex flex-col">
+          <div className="flex justify-between items-start gap-3">
+            <h3 className="text-2xl font-serif font-bold text-ranch-gold">{buck.name}</h3>
+            <span className="bg-slate-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">{buck.role}</span>
+          </div>
+          {buck.pedigree && <p className="text-slate-300 text-sm">{buck.aka ? `${buck.aka} · ` : ''}{buck.pedigree}</p>}
+          <ul className="space-y-1.5 text-slate-300 text-sm mt-4 mb-5">
+            {buck.points.map((point) => (
+              <li key={point} className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-ranch-gold rounded-full flex-shrink-0" /> {point}</li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() =>
+              openContact({
+                interest,
+                message: `I'm interested in ${buck.name}. Is he, or a buck out of him, available?`,
+              })
+            }
+            className="mt-auto inline-flex items-center justify-center gap-2 w-full bg-ranch-gold text-white py-3 rounded hover:bg-amber-700 transition-colors text-sm font-bold uppercase tracking-wider"
+          >
+            Ask about {buck.name} <ArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+/** A reminder on every sale page that the herd carries more than the bucks shown. */
+const BloodlinesStrip: React.FC = () => (
+  <section className="py-10 bg-white border-t border-slate-200">
+    <div className="max-w-4xl mx-auto px-4 text-center">
+      <h2 className="text-xl md:text-2xl font-serif font-bold text-ranch-navy">Genetics in Our Herd</h2>
+      <p className="text-slate-600 mt-2 mb-4">Our herd carries genetics from many respected lines, including:</p>
+      <ul className="flex flex-wrap justify-center gap-2" aria-label="Bloodlines in our herd">
+        {BLOODLINES.map((line) => (
+          <li key={line} className="px-4 py-1.5 rounded-full border border-ranch-gold/60 text-ranch-gold text-sm font-bold">{line}</li>
+        ))}
+        <li className="px-4 py-1.5 text-slate-400 text-sm italic">and more</li>
+      </ul>
+    </div>
+  </section>
+);
+
 const SaleHeader: React.FC<{ title: string; text: string }> = ({ title, text }) => (
   <div className="bg-ranch-navy py-10 md:py-14 text-center px-4">
     <h1 className="text-4xl md:text-5xl font-serif font-bold text-white">{title}</h1>
@@ -127,7 +184,9 @@ export const SaleCategoryPage: React.FC<{ category: SaleCategory }> = ({ categor
       <CategoryTabs />
       <section className="py-10 md:py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {listings.length === 0 ? (
+          {category.id === 'breeder-bucks' ? (
+            <FeaturedBucks interest={category.interest} />
+          ) : listings.length === 0 ? (
             <div className="max-w-xl mx-auto text-center bg-white rounded-xl border border-slate-200 shadow-sm p-8">
               <p className="text-lg text-slate-700">{category.emptyText}</p>
               <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
@@ -157,6 +216,7 @@ export const SaleCategoryPage: React.FC<{ category: SaleCategory }> = ({ categor
           )}
         </div>
       </section>
+      <BloodlinesStrip />
       <ContactBand />
     </div>
   );
@@ -175,7 +235,7 @@ const ForSale: React.FC = () => {
       <section className="py-10 md:py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
           {SALE_CATEGORIES.map((c) => {
-            const count = listingsFor(c.id).length;
+            const count = c.id === 'breeder-bucks' ? BREEDERS.length : listingsFor(c.id).length;
             return (
               <Link
                 key={c.id}
