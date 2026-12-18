@@ -7,13 +7,13 @@
       "type": "Doe",
       "category": "bred-does",
       "age": "Various",
-      "price": "Contact for Pricing",
+      "price": "Starting at $4,500",
       "description": "Sire: HD (Big Wig over Heath). Does exposed to HD (Hippity Dippity), our biggest breeder buck.",
       "imageUrl": "/images/hd.jpg",
       "imageFocus": "50% 4%",
       "imageCaption": "Sire: HD",
       "status": "Available",
-      "note": "Sire photo, not the does. Sire groups per Michael 12/10."
+      "note": "Sire photo, not the does. Sire groups per Michael 12/10. Starting price per Michael 12/18 (baseline bred does; pedigreed does higher)."
     },
     {
       "id": "6",
@@ -21,13 +21,13 @@
       "type": "Doe",
       "category": "bred-does",
       "age": "Various",
-      "price": "Contact for Pricing",
+      "price": "Starting at $3,500",
       "description": "Sire: Bomber (American Made over Midnight). Does exposed to Bomber, our herd sire.",
       "imageUrl": "/images/new-buck.jpg",
       "imageFocus": "60% 40%",
       "imageCaption": "Sire: Bomber",
       "status": "Available",
-      "note": "Sire photo, not the does."
+      "note": "Sire photo, not the does. Starting price per Michael 12/18 (baseline bred does; pedigreed does higher)."
     },
     {
       "id": "7",
@@ -35,13 +35,13 @@
       "type": "Doe",
       "category": "bred-does",
       "age": "Various",
-      "price": "Contact for Pricing",
+      "price": "Starting at $2,500",
       "description": "Sire: Mudslide (Avalanche son). Does exposed to Mudslide, a foundation buck in our program.",
       "imageUrl": "/images/mudslide-natural.jpg",
       "imageFocus": "50% 25%",
       "imageCaption": "Sire: Mudslide",
       "status": "Available",
-      "note": "Sire photo, not the does."
+      "note": "Sire photo, not the does. Starting price per Michael 12/18 (baseline bred does; pedigreed does higher)."
     },
     {
       "id": "8",
@@ -49,13 +49,13 @@
       "type": "Doe",
       "category": "bred-does",
       "age": "Various",
-      "price": "Contact for Pricing",
+      "price": "Starting at $2,500",
       "description": "Sires: young bucks out of Mudslide (Avalanche line), such as B-28. Does exposed to young bucks out of Mudslide.",
       "imageUrl": "/images/b-28.jpg",
       "imageFocus": "50% 25%",
       "imageCaption": "Pictured: B-28",
       "status": "Available",
-      "note": "Sire photo (B-28), not the does. Name chosen by Michael 12/10."
+      "note": "Sire photo (B-28), not the does. Name chosen by Michael 12/10. Starting price per Michael 12/18 (baseline bred does; pedigreed does higher)."
     },
     {
       "id": "2",

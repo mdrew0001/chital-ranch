@@ -208,11 +208,30 @@ export const SaleCategoryPage: React.FC<{ category: SaleCategory }> = ({ categor
               </div>
             </div>
           ) : (
+            <>
+            {category.priceNote && (
+              <div className="mb-6 md:mb-8 bg-white border border-slate-200 rounded-xl shadow-sm p-4 md:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+                <p className="text-slate-700 text-sm md:text-base flex-1">{category.priceNote}</p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openContact({
+                      interest: category.interest,
+                      message: `I'd like details and pricing on your ${category.label.toLowerCase()}.`,
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-2 bg-ranch-navy text-white px-5 py-2.5 rounded hover:bg-slate-800 transition-colors text-xs md:text-sm font-bold uppercase tracking-wider whitespace-nowrap"
+                >
+                  Ask for Details <ArrowRight size={16} />
+                </button>
+              </div>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8">
               {listings.map((animal) => (
                 <ListingCard key={animal.id} animal={animal} interest={category.interest} />
               ))}
             </div>
+            </>
           )}
         </div>
       </section>
@@ -228,7 +247,7 @@ const ForSale: React.FC = () => {
     <div className="pt-20">
       <SaleHeader
         title="Deer For Sale"
-        text="Chocolate fallow from proven Texas bloodlines. Pick what you're looking for. Pricing on request."
+        text="Chocolate fallow from proven Texas bloodlines. Pick what you're looking for."
       />
       <CategoryTabs />
 

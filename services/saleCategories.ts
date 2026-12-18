@@ -14,6 +14,8 @@ export interface SaleCategory {
   imageFocus?: string;
   interest: string;
   emptyText: string;
+  /** Optional line shown above the listings, e.g. what the listed prices cover. */
+  priceNote?: string;
 }
 
 export const SALE_CATEGORIES: SaleCategory[] = [
@@ -44,6 +46,7 @@ export const SALE_CATEGORIES: SaleCategory[] = [
     image: '/images/does-pasture.jpg',
     interest: 'Buying Does',
     emptyText: 'Contact us for current availability of bred does.',
+    priceNote: 'Prices shown are starting prices for our baseline bred does. Pedigreed does bred to these bucks are priced higher.',
   },
   {
     id: 'open-does',
