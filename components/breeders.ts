@@ -38,7 +38,7 @@ export const BREEDERS: Breeder[] = [
     focus: 'object-top',
     points: ['Exceptional Width and Height', 'Massive Palms with Long Points', 'Heavy Beams and Long Brow Tines', 'Rich Chocolate Color'],
     note: 'Our biggest buck, and a standout in any pasture.',
-    youtubeId: '-O1yNMTNJSU',
+    youtubeId: 'XyPyfHdX9h8',
   },
   {
     slug: 'bomber',

@@ -2,14 +2,17 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, ArrowRight } from 'lucide-react';
 
-// Droptine Studios' finished piece, "Hippity Dippity JKO Website Video",
-// used with their permission. The earlier V0AYgS6yra8 was a draft.
-const VIDEO_ID = '-O1yNMTNJSU';
+// Droptine Studios' "Hippity Dippity CR Fallow Final", the cut with only the
+// CR Fallow logo, on our own YouTube channel (@CRFallow). It replaced the
+// JKO-branded version, -O1yNMTNJSU.
+const VIDEO_ID = 'XyPyfHdX9h8';
 
 // The thumbnail loads from YouTube; maxres is not generated for every upload,
-// so fall back to hqdefault, which always exists.
+// so fall back to hqdefault, and to our own photo of HD if YouTube has no
+// thumbnail at all (for example while an upload is still processing).
 const MAX_RES_THUMB = `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
 const FALLBACK_THUMB = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`;
+const LOCAL_THUMB = '/images/hd.jpg';
 
 const FeaturedBuckVideo: React.FC = () => {
   // The player is swapped in only once someone asks for it. Embedding the
@@ -50,7 +53,7 @@ const FeaturedBuckVideo: React.FC = () => {
               >
                 <img
                   src={thumb}
-                  onError={() => setThumb(FALLBACK_THUMB)}
+                  onError={() => setThumb(t => (t === MAX_RES_THUMB ? FALLBACK_THUMB : LOCAL_THUMB))}
                   alt="HD (Hippity Dippity), breeder buck at CR Fallow"
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
