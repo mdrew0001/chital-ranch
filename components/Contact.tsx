@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CONTACT_INTENT_EVENT, ContactIntent } from './contactIntent';
 import { ContactFormData } from '../types';
 import { submitContactForm, HONEYPOT_FIELD_NAME } from '../services/submissionsService';
-import { MapPin, Phone, Mail, Instagram, Facebook } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmailSuggestion, useEmailSuggestion } from './emailTypo';
 
@@ -101,9 +101,6 @@ const Contact: React.FC = () => {
             <div className="flex gap-4">
               <a href="#" className="bg-slate-800 p-3 rounded-full hover:bg-ranch-gold transition-colors">
                 <Facebook size={20} />
-              </a>
-              <a href="#" className="bg-slate-800 p-3 rounded-full hover:bg-ranch-gold transition-colors">
-                <Instagram size={20} />
               </a>
             </div>
           </div>
