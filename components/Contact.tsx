@@ -99,7 +99,13 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="flex gap-4">
-              <a href="#" className="bg-slate-800 p-3 rounded-full hover:bg-ranch-gold transition-colors">
+              <a
+                href="https://www.facebook.com/profile.php?id=61577348841659"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="CR Fallow on Facebook (Chital Ranch)"
+                className="bg-slate-800 p-3 rounded-full hover:bg-ranch-gold transition-colors"
+              >
                 <Facebook size={20} />
               </a>
             </div>
