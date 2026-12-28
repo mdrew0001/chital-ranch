@@ -24,10 +24,10 @@ export const SALE_CATEGORIES: SaleCategory[] = [
     label: 'Breeder Bucks',
     path: '/sale/breeder-bucks',
     blurb: 'Our breeder bucks, each with his pedigree. Ask which bucks are available this season.',
-    // A wide version of Mudslide's natural photo, so the tile shows his
-    // whole head, antlers and some of his body rather than a close crop.
-    image: '/images/mudslide-wide.jpg',
-    imageFocus: '50% 50%',
+    // Droptine Studios' side-on photo of HD. The tile is wider than the photo,
+    // so aim the crop high to keep his full antlers and head in frame.
+    image: '/images/hd-droptine.jpg',
+    imageFocus: '50% 25%',
     interest: 'Buying Breeder Bucks',
     emptyText: 'Breeder bucks change through the season. Contact us for current availability.',
   },
