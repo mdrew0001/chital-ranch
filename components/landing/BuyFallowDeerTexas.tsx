@@ -20,7 +20,7 @@ const BuyFallowDeerTexas: React.FC = () => {
       ]}
       secondaryTitle="What We Offer"
       secondaryContent="We offer live cover from proven breeder bucks, covered does with strong color traits, yearlings with steady development, and breeder bucks available by rotation. Buyers can expect clear communication, accurate descriptions, and healthy animals ready for breeding or pasture."
-      secondaryImage="/images/does-pasture.jpg"
+      secondaryImage="/images/does-pond.jpg"
       calloutTitle="Ready to Talk?"
       calloutText="Contact us anytime to discuss herd goals, availability, or breeding plans. We're here to help you find the right deer for your program."
     />

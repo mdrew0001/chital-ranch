@@ -6,7 +6,8 @@ const ChocolateFallowDoesForSale: React.FC = () => {
     <LandingPageTemplate
       title="Chocolate Fallow Does for Sale"
       subtitle="Foundation does with proven maternal genetics"
-      heroImage="/images/does-pasture.jpg"
+      heroImage="/images/does-pond.jpg"
+      heroImagePosition="object-[45%_50%]"
       intro="Building your herd starts with quality does. CR Fallow offers chocolate fallow does with strong maternal genetics, consistent coloration, and the steady temperaments that make for successful breeding programs. Our does are raised with care and selected for the traits that produce quality offspring year after year."
       bulletPoints={[
         "Foundation-quality chocolate does",
