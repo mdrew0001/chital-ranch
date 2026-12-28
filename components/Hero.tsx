@@ -114,9 +114,9 @@ const Hero: React.FC = () => {
               <div className="overflow-hidden rounded-lg mb-6 h-72 shadow-lg relative">
                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors z-10"></div>
                  <img
-                   src="/images/herd-mixed.jpg"
-                   alt="Our breeder bucks"
-                   className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                   src="/images/hd-droptine.jpg"
+                   alt="HD (Hippity Dippity), one of our breeder bucks"
+                   className="w-full h-full object-cover object-left transform group-hover:scale-110 transition-transform duration-700"
                  />
               </div>
               <h3 className="text-2xl font-serif font-bold text-ranch-navy mb-2 group-hover:text-ranch-gold transition-colors">Our Breeders</h3>
